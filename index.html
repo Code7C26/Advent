@@ -634,7 +634,7 @@
     (function () {
         // Si las fotos están en la raíz junto al index, dejá "".
         // Si están en una subcarpeta (ej: "comida" o "imágenes/comida"), ponela acá.
-        const RUTA_VIANDAS = "";
+        const RUTA_VIANDAS = "./assets/img";
         const EXTENSIONES_VIANDAS = [".png", ".jpg", ".jpeg", ".webp", ".PNG", ".JPG", ".JPEG", ".WEBP"];
 
         const mapaFotosViandas = {
@@ -651,7 +651,7 @@
             "el hornito": "elhornito",
             "el hornito santiagueño": "elhornito",
             "francisco": "francisco",
-            "dulce catalina": "francisco",
+            "dulce catalina": "dcatalina",
             "la colonia": "lacolonia",
             "la filomena": "lafilomena",
             "la granjita": "lagranjita",
@@ -782,17 +782,15 @@
 
         function ejecutarParcheViandas() {
             aplicarFotosGrillaViandas();
-            aplicarFotosDetalleVianda();
         }
 
         ejecutarParcheViandas();
         document.addEventListener("DOMContentLoaded", ejecutarParcheViandas);
         window.addEventListener("load", ejecutarParcheViandas);
 
-        const observer = new MutationObserver(() => {
-            aplicarFotosGrillaViandas();
-            aplicarFotosDetalleVianda();
-        });
+       const observer = new MutationObserver(() => {
+        aplicarFotosGrillaViandas();
+       });
 
         const observarContenedores = () => {
             const grid = document.getElementById("viandas-cards-grid");
@@ -2380,7 +2378,7 @@
                 name: 'Natural Chef',
                 badgeBg: 'bg-[#1D544D]',
                 badgeText: 'text-white',
-                logoHtml: '<span class="font-sans font-extrabold text-xl leading-none tracking-tight text-white">Natural<br>Chef<span class="block w-4 h-0.5 bg-white mt-1"></span></span>',
+                logoHtml: '<img src="./assets/img/natural.jpg" alt="Logo Natural Chef" style="width:100%; height:100%; object-fit:contain; display:block;">',
                 branches: [
                     {
                         branchName: { es: 'Sucursal Olmos', en: 'Olmos Branch' },
@@ -2426,12 +2424,12 @@
             },
             {
                 id: 'axion-spot',
-                name: 'Axion Spot',
+                name: 'Axion',
                 badgeBg: 'bg-white border border-tomato/15',
                 badgeText: 'text-[#1E3A8A]',
-                logoHtml: '<div class="text-center leading-tight"><span class="inline-block w-8 h-8 rounded-full bg-[#D91E75] text-white font-extrabold text-base leading-8 mb-0.5">X</span><span class="block font-sans font-extrabold text-[10px] tracking-wider text-[#1E3A8A]">AXION<br><span class="text-[8px] font-semibold">spot</span></span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
+                logoHtml: '<img src="./assets/img/axion.jpg" alt="Logo Axion" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 469516',
+                phoneClean: '3547469516',
                 address: 'Estación Axion Alta Gracia',
                 delivery: { es: 'No (Consumo en tienda / para llevar)', en: 'No (In-store / takeaway)' },
                 hours: 'Abierto las 24 hs',
@@ -2446,35 +2444,35 @@
             },
             {
                 id: 'bar-catalunya',
-                name: 'Dulce Catalina',
+                name: 'Dulce Catalina (Complejo Los Arcos)',
                 badgeBg: 'bg-[#171717]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="block text-[9px] text-vanilla">▲</span><span class="font-serif italic font-bold text-xs text-white">Bar Catalunya</span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
-                address: 'Centro de Alta Gracia',
+                logoHtml: '<img src="./assets/img/dcatalina.jpg" alt="Logo Dulce Catalina" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 675883',
+                phoneClean: '3547675883',
+                address: 'Complejo Los Arcos',
                 delivery: { es: 'Consultar disponibilidad', en: 'Check availability' },
-                hours: '8 a 15 hs - 18 a 23.30 hs',
+                hours: '7 a 22 hs',
                 offerings: {
                     es: [
-                        'Menú ejecutivo del mediodía, minutas, milanesas, pastas, lomitos, hamburguesas y cafetería.'
+                        'Sándwiches variados: Sándwiches de miga, tostados, pebetes, árabe. Platos simples y minutas de cafetería. Promociones del día.'
                     ],
                     en: [
-                        'Daily lunch specials, quick meals, milanesas, pasta, steak sandwiches, burgers, and café.'
+                        'Assorted sandwiches: crustless sandwiches, toasted sandwiches, soft-roll sandwiches, and pita sandwiches. Simple dishes and café-style short-order meals. Daily specials.'
                     ]
                 }
             },
             {
                 id: 'delirios',
-                name: 'Delirios',
+                name: 'Delirios Mas Sabor',
                 badgeBg: 'bg-[#E12D1C]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="inline-block px-1.5 py-0.5 rounded-full border border-white text-[10px] font-extrabold text-white mb-0.5">D</span><span class="block font-sans font-extrabold text-sm text-white">delirios</span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
-                address: 'Alta Gracia',
+                logoHtml: '<img src="./assets/img/delirios.jpg" alt="Delirios" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 506689',
+                phoneClean: '3547506689',
+                address: 'Sarmiento 617',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '11.30 a 14.30 hs - 19.30 a 23.30 hs',
+                hours: '11 a 15 hs - 19 hs a 12 am',
                 offerings: {
                     es: [
                         'Hamburguesas, lomos, papas fritas, pizzas, empanadas y combos para el almuerzo.'
@@ -2489,12 +2487,12 @@
                 name: 'Wonder',
                 badgeBg: 'bg-[#121212]',
                 badgeText: 'text-[#FACC15]',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs tracking-wider text-[#FACC15]">WONDER</span><span class="block text-[8px] uppercase tracking-widest text-white mt-0.5">FOOD &amp; BURGERS</span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
-                address: 'Alta Gracia',
+                logoHtml: '<img src="./assets/img/wonder.jpg" alt="Wonder" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 461528',
+                phoneClean: '3547461528 ',
+                address: 'Sarmiento 310',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '12 a 15 hs - 20 a 00 hs',
+                hours: '11.30 a 14.30 hs - 20 hs a 12 am',
                 offerings: {
                     es: [
                         'Hamburguesas gourmet, lomos, sandwiches, papas con toppings y menú del mediodía.'
@@ -2509,12 +2507,12 @@
                 name: 'Pizza Box',
                 badgeBg: 'bg-[#1C1917]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif italic font-bold text-sm text-white block">Pizza</span><span class="inline-block bg-[#DC2626] text-white font-extrabold text-xs px-2 py-0.5 rounded-xs tracking-wider">BOX</span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
-                address: 'Alta Gracia',
+                logoHtml: '<img src="./assets/img/pbox.jpg" alt="Pizza Box" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 632141',
+                phoneClean: '3547632141',
+                address: 'Paravachasca 136',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '11.30 a 14.30 hs - 19.30 a 23.30 hs',
+                hours: '8 am a 12 am',
                 offerings: {
                     es: [
                         'Pizzas variadas, calzoni, empanadas y promociones para compartir.'
@@ -2529,18 +2527,18 @@
                 name: 'Polo',
                 badgeBg: 'bg-white border border-olive/25',
                 badgeText: 'text-[#14532D]',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-base tracking-wider text-[#14532D]">POLO</span><span class="block text-[7px] uppercase tracking-widest text-[#4D7C0F] mt-0.5">SABORES DE SIEMPRE</span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
-                address: 'Alta Gracia',
+                logoHtml: '<img src="./assets/img/polo.jpg" alt="Polo" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 328104',
+                phoneClean: '3547328104',
+                address: 'Eva Peron esq. Carlos Pellegrini',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '11 a 14.30 hs - 19.30 a 23 hs',
+                hours: '11 a 23 hs',
                 offerings: {
                     es: [
-                        'Viandas caseras, minutas, tartas, empanadas, milanesas y menú del día.'
+                        'Sandwiches, sandwiches de miga, ensaladas y mafaldas.'
                     ],
                     en: [
-                        'Homemade lunch boxes, quick meals, savory tarts, empanadas, milanesas, and daily specials.'
+                        'Sandwiches, crustless sandwiches, salads, and mafaldas.'
                     ]
                 }
             },
@@ -2549,9 +2547,9 @@
                 name: 'Rotisería El Buen Sabor',
                 badgeBg: 'bg-[#D97706]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="block text-[9px] uppercase tracking-widest text-vanilla">ROTISERÍA</span><span class="font-serif font-bold text-xs text-white">El Buen Sabor</span></div>',
-                phone: '3547 427775',
-                phoneClean: '3547427775',
+                logoHtml: '<img src="./assets/img/elbuensabor.jpg" alt="Logo El Buen Sabor" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 457778',
+                phoneClean: '3547457778',
                 address: 'Lucas V. Córdoba 954',
                 delivery: { es: 'Consultar disponibilidad', en: 'Check availability' },
                 hours: '11 a 15 hs - 19 a 23.30 hs',
@@ -2573,7 +2571,7 @@
                 name: 'La Granjita',
                 badgeBg: 'bg-[#CA8A04]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-sm text-white">La Granjita</span><span class="block text-[8px] uppercase tracking-widest text-vanilla">AL PASO</span></div>',
+                logoHtml: '<img src="./assets/img/lagranjita.jpg" alt="Logo La Granjita" style="width:100%; height:100%; object-fit:contain; display:block;">',
                 phone: '3547 424377',
                 phoneClean: '3547424377',
                 address: 'Boulevard Carlos Pellegrini 609',
@@ -2589,12 +2587,12 @@
                 name: 'Shell',
                 badgeBg: 'bg-[#DC2626]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-base text-[#FBBF24]">SHELL</span><span class="block text-[8px] uppercase tracking-widest text-white">TIENDA</span></div>',
+                logoHtml: '<img src="./assets/img/shell.jpg" alt="Logo Shell" style="width:100%; height:100%; object-fit:contain; display:block;">',
                 phone: '3547 421207',
                 phoneClean: '3547421207',
                 address: 'Avenida Sarmiento 289 esquina Alem',
                 delivery: { es: 'Consultar disponibilidad', en: 'Check availability' },
-                hours: '11.30 a 15.30 hs - 19 a 1.30 hs',
+                hours: 'Abierto las 24 hs',
                 offerings: {
                     es: [
                         'Minutas: Milanesa de ternera, suprema, pollo grille, pollo limón, pollo al champiñón.',
@@ -2613,7 +2611,7 @@
                 name: 'Maja Morena',
                 badgeBg: 'bg-[#FACC15]',
                 badgeText: 'text-[#B91C1C]',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif font-extrabold text-sm text-[#B91C1C]">Maja<br>Morena</span><span class="block text-[7px] font-bold uppercase tracking-wider text-[#2D2424] mt-0.5">EMPANADAS</span></div>',
+                logoHtml: '<img src="./assets/img/majamorena.jpg" alt="Logo Maja Morena" style="width:100%; height:100%; object-fit:contain; display:block;">',
                 phone: '3547 454382',
                 phoneClean: '3547454382',
                 address: 'Urquiza esquina España',
@@ -2635,10 +2633,10 @@
                 name: 'Tutti Calzoni',
                 badgeBg: 'bg-[#374151]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs tracking-wider text-white">TUTTI<br>CALZONI</span></div>',
-                phone: '3547 343420',
-                phoneClean: '3547343420',
-                address: 'Dalinger 218',
+                logoHtml: '<img src="./assets/img/tutticlzoni.jpg" alt="Logo Tutti Calzoni" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 343422',
+                phoneClean: '3547343422',
+                address: 'Av. Dalinger 216',
                 delivery: { es: 'Sí', en: 'Yes' },
                 hours: '12 a 14.30 hs - 19.30 a 23.30 hs',
                 offerings: {
@@ -2651,22 +2649,22 @@
                 }
             },
             {
-                id: 'la-flamenca',
-                name: 'La Flamenca',
+                id: 'la-filomena',
+                name: 'La Filomena',
                 badgeBg: 'bg-[#EA580C]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif italic font-bold text-sm text-white">La Flamenca</span><span class="block text-[7px] uppercase tracking-widest text-vanilla mt-0.5">PARRILLA Y MINUTAS</span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
-                address: 'Alta Gracia',
+                logoHtml: '<img src="./assets/img/lafilomena.jpg" alt="Logo La Filomena" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 423317',
+                phoneClean: '3547423317',
+                address: 'San Martín 161',
                 delivery: { es: 'Sí', en: 'Yes' },
                 hours: '11.30 a 14.30 hs - 20 a 23.30 hs',
                 offerings: {
                     es: [
-                        'Sandwiches a la parrilla, choripanes, bondiola, vacío, empanadas y minutas al paso.'
+                        'Pizzas, empanadas, viandas saludables'
                     ],
                     en: [
-                        'Grilled sandwiches, choripán, pork bondiola, flank steak, empanadas, and quick meals.'
+                        'Pizzas, empanadas, healthy meals'
                     ]
                 }
             },
@@ -2675,10 +2673,10 @@
                 name: 'La Colonia',
                 badgeBg: 'bg-[#1F2937]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif italic font-bold text-sm text-[#F87171]">La Colonia</span></div>',
-                phone: '3547 432268',
-                phoneClean: '3547432268',
-                address: 'Agustín Aguirre 588',
+                logoHtml: '<img src="./assets/img/lacolonia.jpg" alt="Logo La Colonia" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 432246',
+                phoneClean: '3547432246',
+                address: 'Agustín Aguirre 586',
                 delivery: { es: 'Sí', en: 'Yes' },
                 hours: '9 a 13 hs - 18.30 a 22.30 hs',
                 offerings: {
@@ -2695,12 +2693,12 @@
                 name: 'Della Casa',
                 badgeBg: 'bg-[#7F1D1D]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs tracking-wide text-vanilla">DELLA<br>CASA</span></div>',
-                phone: '3547 636535',
-                phoneClean: '3547636535',
-                address: 'Av. Dalinger 392',
+                logoHtml: '<img src="./assets/img/dellacasa.jpg" alt="Logo Della Casa" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 608185',
+                phoneClean: '3547608185',
+                address: 'Arzobispo Castellanos 701',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '9 a 21.30 hs',
+                hours: '10 a 13 hs - 17.30 a 21 hs',
                 offerings: {
                     es: [
                         'Pastas artesanales: Ravioles, sorrentinos, tallarines, ñoquis, canelones, lasagnas y más opciones.'
@@ -2715,15 +2713,15 @@
                 name: 'Francisco Resto Bar',
                 badgeBg: 'bg-[#4D5D48]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif font-bold text-xs text-white">Francisco</span><span class="block text-[7px] uppercase tracking-widest text-vanilla mt-0.5">RESTO BAR</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/francisco.jpg" alt="Logo Don Francisco" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 659904',
+                phoneClean: '3547659904',
+                address: 'Brasil 294',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '8 a 14 hs.',
+                hours: '7 a 22 hs',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Carne, pollo, pastas, ensaladas'],
+                    en: ['Meat, chicken, pasta, salads']
                 }
             },
             {
@@ -2731,15 +2729,15 @@
                 name: 'Pizza Quick',
                 badgeBg: 'bg-[#DC2626]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs tracking-tight text-white">PIZZA<br>QUICK</span><span class="block text-[7px] uppercase tracking-wider text-vanilla mt-0.5">DELIVERY</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/quick.jpg" alt="Logo Pizza Quick" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 428693',
+                phoneClean: '3547428693',
+                address: 'Av. Dalinger 347',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '8 a 14 hs.',
+                hours: '11.30 a 15 hs - 19.30 a 12 am',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Pizzas: Muzza, Especial, Fugazzeta, Rucula y mas'],
+                    en: ['Pizzas: Muzza, Special, Fugazzeta, Rucula and more']
                 }
             },
             {
@@ -2747,15 +2745,15 @@
                 name: 'Tentate Cumaná',
                 badgeBg: 'bg-[#F59E0B]',
                 badgeText: 'text-[#1F2937]',
-                logoHtml: '<div class="text-center leading-tight"><span class="block text-[8px] font-bold uppercase tracking-wider text-[#1F2937]">TENTATE</span><span class="font-serif font-extrabold text-sm text-[#1F2937]">Cumaná</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/cumaná.jpg" alt="Logo Tentate Cumaná" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 633808',
+                phoneClean: '3547633808',
+                address: 'Av. del Libertador Gral. San Martín 1909',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '8 a 14 hs.',
+                hours: '8 a 23.30 hs',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Arepas rellenas,Tequeños, Caraotas, Rabas.'],
+                    en: ['Stuffed arepas, tequeños, black beans, fried calamari.']
                 }
             },
             {
@@ -2763,31 +2761,31 @@
                 name: 'Virrey Resto Bar',
                 badgeBg: 'bg-[#18181B]',
                 badgeText: 'text-[#FACC15]',
-                logoHtml: '<div class="text-center leading-tight"><span class="block text-xs text-[#FACC15]">♛</span><span class="font-serif font-bold text-xs tracking-widest text-[#FACC15]">VIRREY</span><span class="block text-[7px] uppercase tracking-wider text-white">RESTO BAR</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/virrey.jpg" alt="Logo Virrey Resto Bar" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 427743',
+                phoneClean: '3547427743',
+                address: 'Av. Belgrano 71',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '8 a 14 hs.',
+                hours: '7 a 1 am',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Wraps, milanesas, hamburguesas'],
+                    en: ['Wraps, breaded cutlets, burgers']
                 }
             },
             {
-                id: 'pepernero',
+                id: 'pepenero',
                 name: 'Pepenero Parrilla Resto',
                 badgeBg: 'bg-gradient-to-r from-[#16A34A] via-white to-[#DC2626]',
                 badgeText: 'text-[#1F2937]',
-                logoHtml: '<div class="text-center leading-tight bg-white/90 px-2 py-1 rounded-lg"><span class="font-sans font-extrabold text-[10px] tracking-tight text-[#1F2937]">PEPENERO</span><span class="block text-[7px] font-bold uppercase text-[#4B5563]">PARRILLA RESTO</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/pepenero.jpg" alt="Logo Pepenero Parrilla Resto" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 421685',
+                phoneClean: '3547421685',
+                address: 'Achaval Rodriguez 170',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '8 a 14 hs.',
+                hours: '12 a 15.30 hs - 20 a 12 am',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Menu del dia. Pastas, carnes, pescados, milanesas, tablas y mas'],
+                    en: ['Daily menu. Pastas, meats, fish, breaded cutlets, platters and more.']
                 }
             },
             {
@@ -2795,35 +2793,15 @@
                 name: 'Nova Sushi Alta Gracia',
                 badgeBg: 'bg-[#0F172A]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif font-bold text-sm tracking-widest text-white">NÔVA</span><span class="block text-[7px] uppercase tracking-widest text-vanilla mt-0.5">SUSHI ALTA GRACIA</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/nova.jpg" alt="Logo Nova Sushi Alta Gracia" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 322240',
+                phoneClean: '3547322240',
+                address: 'Giorello 217',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '8 a 14 hs.',
+                hours: '11.30 a 14.30 - 19 a 23 hs',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
-                }
-            },
-            {
-                id: 'san-fco',
-                name: 'San Fco',
-                badgeBg: 'bg-[#171717]',
-                badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs text-white">San Fco</span><span class="block text-[7px] uppercase tracking-wider text-vanilla mt-0.5">COMIDAS</span></div>',
-                phone: 'Consultar en local',
-                phoneClean: '',
-                address: 'Alta Gracia',
-                delivery: { es: 'Sí', en: 'Yes' },
-                hours: '11.30 a 14.30 hs - 19.30 a 23.30 hs',
-                offerings: {
-                    es: [
-                        'Minutas, sandwiches, empanadas y opciones rápidas para el mediodía.'
-                    ],
-                    en: [
-                        'Quick meals, sandwiches, empanadas, and midday lunch options.'
-                    ]
+                    es: ['Sushi'],
+                    en: ['Sushi'],
                 }
             },
             {
@@ -2831,15 +2809,15 @@
                 name: 'Alta Palta',
                 badgeBg: 'bg-[#141E16]',
                 badgeText: 'text-[#A3E635]',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs tracking-wider text-[#A3E635]">ALTA<br>PALTA</span><span class="block text-[7px] uppercase tracking-widest text-white mt-0.5">RESTO BAR</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/apalta.jpg" alt="Logo Alta Palta" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 623661',
+                phoneClean: '3547623661',
+                address: 'Av. Belgrano 134',
                 delivery: { es: 'Sí', en: 'Yes' },
-                hours: '8 a 14 hs.',
+                hours: '7 a 23.30 hs',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Hamburguesas, lomos, fajitas, sandwiches'],
+                    en: ['Burgers, steaks, fajitas, sandwiches']
                 }
             },
             {
@@ -2847,15 +2825,15 @@
                 name: 'Solo Pizza',
                 badgeBg: 'bg-[#DC2626]',
                 badgeText: 'text-[#FACC15]',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs text-[#FACC15]">Solo<br>Pizza</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/spizzas.jpg" alt="Logo Solo Pizza" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 629685',
+                phoneClean: '3547629685',
+                address: 'Sta Cruz 1',
                 delivery: { es: 'Sí', en: 'Yes' },
                 hours: '8 a 14 hs.',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Pizzas clásicas, pizzas especiales, pizzas especiales plus'],
+                    en: ['Classic Pizzas, Special Pizzas, Extra Special Pizzas']
                 }
             },
             {
@@ -2863,15 +2841,15 @@
                 name: "Bite's Premium Fast Food",
                 badgeBg: 'bg-[#6B1D2F]',
                 badgeText: 'text-vanilla',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif font-bold text-base text-vanilla">Bite\'s</span><span class="block text-[7px] uppercase tracking-wider text-white mt-0.5">PREMIUM FAST FOOD</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/bites.jpg" alt="Logo Bite\'s Premium Fast Food" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 323879',
+                phoneClean: '3547323879',
+                address: 'Av. del Libertador Gral. San Martin 687',
                 delivery: { es: 'Sí', en: 'Yes' },
                 hours: '8 a 14 hs.',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Combos, Hamburguesas'],
+                    en: ['Combos, Burgers']
                 }
             },
             {
@@ -2879,31 +2857,31 @@
                 name: 'Sake Sushi',
                 badgeBg: 'bg-[#111111]',
                 badgeText: 'text-white',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-sans font-extrabold text-xs tracking-wider text-white"><span class="text-[#EF4444]">s</span>ake<br><span class="text-[#EF4444]">s</span>ushi</span></div>',
-                phone: '3547 561052',
+                logoHtml: '<img src="./assets/img/sake.jpg" alt="Logo Sake Sushi" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 6239984',
                 phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                address: 'San Juan Bosco 145',
                 delivery: { es: 'Sí', en: 'Yes' },
                 hours: '8 a 14 hs.',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Sushi'],
+                    en: ['Sushi']
                 }
             },
             {
-                id: 'el-hornito-salteagueno',
-                name: 'El Hornito Salteagueño',
+                id: 'el-hornito-santiagueño',
+                name: 'El Hornito Saltiagueño',
                 badgeBg: 'bg-[#18181B]',
                 badgeText: 'text-[#FACC15]',
-                logoHtml: '<div class="text-center leading-tight"><span class="font-serif font-bold text-xs text-[#FACC15]">El Hornito</span><span class="block text-[8px] italic text-white">Salteagueño</span></div>',
-                phone: '3547 561052',
-                phoneClean: '3547561052',
-                address: 'Ingeniero Olmos 338',
+                logoHtml: '<img src="./assets/img/elhornito.jpg" alt="Logo El Hornito Saltiagueño" style="width:100%; height:100%; object-fit:contain; display:block;">',
+                phone: '3547 636175',
+                phoneClean: '3547636175',
+                address: 'Ingeniero Olmos 189',
                 delivery: { es: 'Sí', en: 'Yes' },
                 hours: '8 a 14 hs.',
                 offerings: {
-                    es: ['Información próximamente.'],
-                    en: ['Information coming soon.']
+                    es: ['Empanadas, pizzas, box'],
+                    en: ['Empanadas, Pizzas, Box']
                 }
             }
         ];
@@ -4717,27 +4695,38 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
+        
+function renderViandasGrid() {
+    const t = i18n[currentLang];
+    const grid = document.getElementById('viandas-cards-grid');
+    if (!grid) return;
+    console.table(viandasData.map(place => ({
+    nombre: place.name,
+    logo: place.logoHtml,
+    id: place.id
+})));
 
-        // Navegación y Renderizado de Viandas
-        function renderViandasGrid() {
-            const t = i18n[currentLang];
-            const grid = document.getElementById('viandas-cards-grid');
-            if (!grid) return;
+    grid.innerHTML = viandasData.map(place => `
+        <button type="button"
+            onclick="openViandaDetail('${place.id}')"
+            class="group bg-white rounded-[1.75rem] p-5 border border-tomato/12 hover:border-tomato card-hover flex flex-col items-center text-center shadow-2xs cursor-pointer">
 
-            grid.innerHTML = viandasData.map(place => `
-                <button type="button" onclick="openViandaDetail('${place.id}')" class="group bg-white rounded-[1.75rem] p-5 border border-tomato/12 hover:border-tomato card-hover flex flex-col items-center text-center shadow-2xs cursor-pointer">
-                    <div class="w-24 h-24 rounded-2xl ${place.badgeBg} flex items-center justify-center p-3 mb-4 shadow-xs group-hover:scale-105 transition-transform">
-                        ${place.logoHtml}
-                    </div>
-                    <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2D2424] group-hover:text-tomato transition-colors mb-2 leading-snug">
-                        ${place.name}
-                    </h3>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-blush mt-auto pt-2">
-                        ${t.viandasCardCta} →
-                    </span>
-                </button>
-            `).join('');
-        }
+            <div class="w-20 h-20 min-w-[80px] min-h-[80px] max-w-[80px] max-h-[80px] aspect-square shrink-0 overflow-hidden rounded-2xl flex items-center justify-center p-1 mb-4 shadow-xs group-hover:scale-105 transition-transform" style="background-color: ${place.badgeColor}">
+                ${place.logoHtml ? place.logoHtml : ''}
+            </div>
+
+            <h3 class="font-serif text-lg sm:text-xl font-bold text-[#2D2424] group-hover:text-tomato transition-colors mb-2 leading-snug">
+                ${place.name}
+            </h3>
+
+            <span class="text-[11px] font-bold uppercase tracking-wider text-blush mt-auto pt-2">
+                ${t.viandasCardCta} →
+            </span>
+        </button>
+    `).join('');
+}
+
+
 
         function openViandasView() {
             currentViewState = { type: 'viandas', key: 'viandas' };
@@ -4833,7 +4822,7 @@
 
             document.getElementById('vianda-detail-content').innerHTML = `
                 <div class="flex flex-wrap items-center gap-4 mb-7">
-                    <div class="w-16 h-16 rounded-2xl ${place.badgeBg} flex items-center justify-center p-2 shadow-xs shrink-0">
+                    <div class="w-16 h-16 rounded-2xl flex items-center justify-center p-2 shadow-xs shrink-0" style="background-color: ${place.badgeColor}">
                         ${place.logoHtml}
                     </div>
                     <div>
