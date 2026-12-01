@@ -282,7 +282,7 @@
                     </div>
 
                     <div class="flex items-end justify-between gap-4">
-                        
+
                         <a href="#empresa" onclick="openEmpresaPage(event); return false;"
                             class="inline-flex items-center gap-2 bg-tomato hover:bg-[#a6222a] text-white text-xs sm:text-sm font-bold px-6 py-3.5 rounded-full transition-colors shadow-2xs cursor-pointer">
                             <span id="hero-cta">Nuestra empresa →</span>
@@ -592,341 +592,347 @@
         </section>
 
         <!-- VISTA DE VIANDAS (GRILLA DE LOCALES + DETALLE INTERACTIVO) -->
-<section id="viandas-view" class="hidden mb-16">
-    <div
-        class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
-        <!-- Contenedor Grilla Principal -->
-        <div id="viandas-grid-container">
-            <div class="flex items-center gap-3 mb-3">
-                <h2 id="viandas-main-title"
-                    class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">Viandas</h2>
-                <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
-                    aria-hidden="true">
-                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                </svg>
+        <section id="viandas-view" class="hidden mb-16">
+            <div
+                class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
+                <!-- Contenedor Grilla Principal -->
+                <div id="viandas-grid-container">
+                    <div class="flex items-center gap-3 mb-3">
+                        <h2 id="viandas-main-title"
+                            class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">Viandas</h2>
+                        <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                            aria-hidden="true">
+                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+                        </svg>
+                    </div>
+                    <div class="h-1 w-28 bg-tomato/20 rounded-full mb-5"></div>
+                    <p id="viandas-main-sub" class="text-sm sm:text-base text-[#5C4E4E] max-w-2xl mb-9">
+                        En esta sección podés encontrar diferentes opciones para almorzar. Tocá cada opción y conocé
+                        más.
+                    </p>
+
+                    <div id="viandas-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <!-- Renderizado dinámicamente por JS -->
+                    </div>
+                </div>
+
+                <!-- Contenedor Detalle de Local -->
+                <div id="vianda-detail-container" class="hidden">
+                    <button id="viandas-back-btn" type="button" onclick="closeViandaDetail()"
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-7 cursor-pointer">
+                        <span>← Volver a Viandas</span>
+                    </button>
+                    <div id="vianda-detail-content">
+                        <!-- Renderizado dinámicamente por JS -->
+                    </div>
+                </div>
             </div>
-            <div class="h-1 w-28 bg-tomato/20 rounded-full mb-5"></div>
-            <p id="viandas-main-sub" class="text-sm sm:text-base text-[#5C4E4E] max-w-2xl mb-9">
-                En esta sección podés encontrar diferentes opciones para almorzar. Tocá cada opción y conocé
-                más.
-            </p>
+        </section>
 
-            <div id="viandas-cards-grid"
-                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Renderizado dinámicamente por JS -->
-            </div>
-        </div>
+        <script>
+                (function () {
+                    // Si las fotos están en la raíz junto al index, dejá "".
+                    // Si están en una subcarpeta (ej: "comida" o "imágenes/comida"), ponela acá.
+                    const RUTA_VIANDAS = "./assets/img";
+                    const EXTENSIONES_VIANDAS = [".png", ".jpg", ".jpeg", ".webp", ".PNG", ".JPG", ".JPEG", ".WEBP"];
 
-        <!-- Contenedor Detalle de Local -->
-        <div id="vianda-detail-container" class="hidden">
-            <button id="viandas-back-btn" type="button" onclick="closeViandaDetail()"
-                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-7 cursor-pointer">
-                <span>← Volver a Viandas</span>
-            </button>
-            <div id="vianda-detail-content">
-                <!-- Renderizado dinámicamente por JS -->
-            </div>
-        </div>
-    </div>
-</section>
+                    const mapaFotosViandas = {
+                        "alta palta": "apalta",
+                        "cantina del cole": "apalta",
+                        "axion": "axion",
+                        "axion": "axion",
+                        "bite's": "bites",
+                        "bites": "bites",
+                        "dulce catalina": "dcatalina",
+                        "delirios": "delirios",
+                        "della casa": "dellacasa",
+                        "el buen sabor": "elbuensabor",
+                        "el hornito": "elhornito",
+                        "el hornito santiagueño": "elhornito",
+                        "francisco": "francisco",
+                        "dulce catalina": "dcatalina",
+                        "la colonia": "lacolonia",
+                        "la filomena": "lafilomena",
+                        "la granjita": "lagranjita",
+                        "maiki": "maiki",
+                        "maiki sushi": "maiki",
+                        "maja morena": "majamorena",
+                        "natural chef": "natural",
+                        "nova": "nova",
+                        "nova sushi": "nova",
+                        "pizza box": "pbox",
+                        "pepenero": "pepenero",
+                        "polo": "polo",
+                        "pizza quick": "quick",
+                        "sake": "sake",
+                        "sake sushi": "sake",
+                        "shell": "shell",
+                        "solo pizzas": "spizzas",
+                        "tentate": "tentate",
+                        "tentate cumaná": "tentate",
+                        "tutti calzoni": "tutticalzoni",
+                        "virrey": "virrey",
+                        "wonder": "wonder"
+                    };
 
-<script>
-    (function () {
-        // Si las fotos están en la raíz junto al index, dejá "".
-        // Si están en una subcarpeta (ej: "comida" o "imágenes/comida"), ponela acá.
-        const RUTA_VIANDAS = "./assets/img";
-        const EXTENSIONES_VIANDAS = [".png", ".jpg", ".jpeg", ".webp", ".PNG", ".JPG", ".JPEG", ".WEBP"];
+                    function construirRuta(base, ext) {
+                        const limpia = RUTA_VIANDAS.replace(/^\/+|\/+$/g, "");
+                        return limpia ? `${limpia}/${base}${ext}` : `${base}${ext}`;
+                    }
 
-        const mapaFotosViandas = {
-            "alta palta": "apalta",
-            "cantina del cole": "apalta",
-            "axion": "axion",
-            "axion": "axion",
-            "bite's": "bites",
-            "bites": "bites",
-            "dulce catalina": "dcatalina",
-            "delirios": "delirios",
-            "della casa": "dellacasa",
-            "el buen sabor": "elbuensabor",
-            "el hornito": "elhornito",
-            "el hornito santiagueño": "elhornito",
-            "francisco": "francisco",
-            "dulce catalina": "dcatalina",
-            "la colonia": "lacolonia",
-            "la filomena": "lafilomena",
-            "la granjita": "lagranjita",
-            "maiki": "maiki",
-            "maiki sushi": "maiki",
-            "maja morena": "majamorena",
-            "natural chef": "natural",
-            "nova": "nova",
-            "nova sushi": "nova",
-            "pizza box": "pbox",
-            "pepenero": "pepenero",
-            "polo": "polo",
-            "pizza quick": "quick",
-            "sake": "sake",
-            "sake sushi": "sake",
-            "shell": "shell",
-            "solo pizzas": "spizzas",
-            "tentate": "tentate",
-            "tentate cumaná": "tentate",
-            "tutti calzoni": "tutticalzoni",
-            "virrey": "virrey",
-            "wonder": "wonder"
-        };
+                    function crearImagenVianda(archivoBase, altTexto) {
+                        const img = document.createElement("img");
+                        img.alt = altTexto || archivoBase;
+                        img.className = "w-full h-full object-contain rounded-xl";
+                        let idx = 0;
+                        img.src = construirRuta(archivoBase, EXTENSIONES_VIANDAS[idx]);
+                        img.onerror = function () {
+                            idx++;
+                            if (idx < EXTENSIONES_VIANDAS.length) {
+                                img.src = construirRuta(archivoBase, EXTENSIONES_VIANDAS[idx]);
+                            } else {
+                                img.style.display = "none";
+                            }
+                        };
+                        return img;
+                    }
 
-        function construirRuta(base, ext) {
-            const limpia = RUTA_VIANDAS.replace(/^\/+|\/+$/g, "");
-            return limpia ? `${limpia}/${base}${ext}` : `${base}${ext}`;
-        }
+                    function buscarArchivoPorTexto(texto) {
+                        const limpio = (texto || "").trim().toLowerCase();
+                        if (!limpio) return null;
+                        if (mapaFotosViandas[limpio]) return mapaFotosViandas[limpio];
+                        const clave = Object.keys(mapaFotosViandas).find((k) => limpio.includes(k));
+                        return clave ? mapaFotosViandas[clave] : null;
+                    }
 
-        function crearImagenVianda(archivoBase, altTexto) {
-            const img = document.createElement("img");
-            img.alt = altTexto || archivoBase;
-            img.className = "w-full h-full object-contain rounded-xl";
-            let idx = 0;
-            img.src = construirRuta(archivoBase, EXTENSIONES_VIANDAS[idx]);
-            img.onerror = function () {
-                idx++;
-                if (idx < EXTENSIONES_VIANDAS.length) {
-                    img.src = construirRuta(archivoBase, EXTENSIONES_VIANDAS[idx]);
-                } else {
-                    img.style.display = "none";
-                }
-            };
-            return img;
-        }
+                    function aplicarFotosGrillaViandas() {
+                        const grid = document.getElementById("viandas-cards-grid");
+                        if (!grid) return;
 
-        function buscarArchivoPorTexto(texto) {
-            const limpio = (texto || "").trim().toLowerCase();
-            if (!limpio) return null;
-            if (mapaFotosViandas[limpio]) return mapaFotosViandas[limpio];
-            const clave = Object.keys(mapaFotosViandas).find((k) => limpio.includes(k));
-            return clave ? mapaFotosViandas[clave] : null;
-        }
+                        Array.from(grid.children).forEach((card) => {
+                            const textoCard = (card.textContent || "").toLowerCase();
+                            if (textoCard.includes("monkey")) {
+                                card.remove();
+                                return;
+                            }
 
-        function aplicarFotosGrillaViandas() {
-            const grid = document.getElementById("viandas-cards-grid");
-            if (!grid) return;
+                            const tituloEl = card.querySelector("h3, h4, .font-serif, .font-bold");
+                            const archivoBase = buscarArchivoPorTexto(tituloEl ? tituloEl.textContent : card.textContent);
+                            if (!archivoBase) return;
 
-            Array.from(grid.children).forEach((card) => {
-                const textoCard = (card.textContent || "").toLowerCase();
-                if (textoCard.includes("monkey")) {
-                    card.remove();
-                    return;
-                }
+                            // Busca el bloque superior de logo/color (primer hijo visual distinto al título y al enlace)
+                            const candidatos = Array.from(card.querySelectorAll("div")).filter((el) => {
+                                if (el === grid) return false;
+                                if (tituloEl && el.contains(tituloEl)) return false;
+                                const txt = (el.textContent || "").trim().toLowerCase();
+                                if (txt.includes("ver menú") || txt.includes("ver menu")) return false;
+                                return el.children.length === 0 || el.querySelector("img, svg, span, p");
+                            });
 
-                const tituloEl = card.querySelector("h3, h4, .font-serif, .font-bold");
-                const archivoBase = buscarArchivoPorTexto(tituloEl ? tituloEl.textContent : card.textContent);
-                if (!archivoBase) return;
+                            const cajaLogo = candidatos.find((el) => {
+                                const rect = el.getBoundingClientRect();
+                                return rect.width >= 40 && rect.height >= 40;
+                            }) || candidatos[0];
 
-                // Busca el bloque superior de logo/color (primer hijo visual distinto al título y al enlace)
-                const candidatos = Array.from(card.querySelectorAll("div")).filter((el) => {
-                    if (el === grid) return false;
-                    if (tituloEl && el.contains(tituloEl)) return false;
-                    const txt = (el.textContent || "").trim().toLowerCase();
-                    if (txt.includes("ver menú") || txt.includes("ver menu")) return false;
-                    return el.children.length === 0 || el.querySelector("img, svg, span, p");
-                });
+                            if (!cajaLogo) return;
+                            if (cajaLogo.dataset.viandaImgLista === archivoBase && cajaLogo.querySelector("img")) return;
 
-                const cajaLogo = candidatos.find((el) => {
-                    const rect = el.getBoundingClientRect();
-                    return rect.width >= 40 && rect.height >= 40;
-                }) || candidatos[0];
+                            cajaLogo.innerHTML = "";
+                            cajaLogo.style.background = "#ffffff";
+                            cajaLogo.style.padding = "6px";
+                            cajaLogo.style.display = "flex";
+                            cajaLogo.style.alignItems = "center";
+                            cajaLogo.style.justifyContent = "center";
+                            cajaLogo.style.overflow = "hidden";
+                            cajaLogo.appendChild(crearImagenVianda(archivoBase, tituloEl ? tituloEl.textContent.trim() : archivoBase));
+                            cajaLogo.dataset.viandaImgLista = archivoBase;
+                        });
+                    }
 
-                if (!cajaLogo) return;
-                if (cajaLogo.dataset.viandaImgLista === archivoBase && cajaLogo.querySelector("img")) return;
+                    function aplicarFotosDetalleVianda() {
+                        const detalle = document.getElementById("vianda-detail-content");
+                        if (!detalle) return;
 
-                cajaLogo.innerHTML = "";
-                cajaLogo.style.background = "#ffffff";
-                cajaLogo.style.padding = "6px";
-                cajaLogo.style.display = "flex";
-                cajaLogo.style.alignItems = "center";
-                cajaLogo.style.justifyContent = "center";
-                cajaLogo.style.overflow = "hidden";
-                cajaLogo.appendChild(crearImagenVianda(archivoBase, tituloEl ? tituloEl.textContent.trim() : archivoBase));
-                cajaLogo.dataset.viandaImgLista = archivoBase;
-            });
-        }
+                        const tituloEl = detalle.querySelector("h2, h3, .font-serif");
+                        const archivoBase = buscarArchivoPorTexto(tituloEl ? tituloEl.textContent : detalle.textContent);
+                        if (!archivoBase) return;
 
-        function aplicarFotosDetalleVianda() {
-            const detalle = document.getElementById("vianda-detail-content");
-            if (!detalle) return;
+                        const candidatos = Array.from(detalle.querySelectorAll("div")).filter((el) => {
+                            if (el === detalle) return false;
+                            if (tituloEl && el.contains(tituloEl)) return false;
+                            const rect = el.getBoundingClientRect();
+                            return rect.width >= 60 && rect.height >= 60;
+                        });
 
-            const tituloEl = detalle.querySelector("h2, h3, .font-serif");
-            const archivoBase = buscarArchivoPorTexto(tituloEl ? tituloEl.textContent : detalle.textContent);
-            if (!archivoBase) return;
+                        const cajaLogo = candidatos[0];
+                        if (!cajaLogo) return;
+                        if (cajaLogo.dataset.viandaDetalleImgLista === archivoBase && cajaLogo.querySelector("img")) return;
 
-            const candidatos = Array.from(detalle.querySelectorAll("div")).filter((el) => {
-                if (el === detalle) return false;
-                if (tituloEl && el.contains(tituloEl)) return false;
-                const rect = el.getBoundingClientRect();
-                return rect.width >= 60 && rect.height >= 60;
-            });
+                        cajaLogo.innerHTML = "";
+                        cajaLogo.style.background = "#ffffff";
+                        cajaLogo.style.padding = "10px";
+                        cajaLogo.style.display = "flex";
+                        cajaLogo.style.alignItems = "center";
+                        cajaLogo.style.justifyContent = "center";
+                        cajaLogo.style.overflow = "hidden";
+                        cajaLogo.appendChild(crearImagenVianda(archivoBase, tituloEl ? tituloEl.textContent.trim() : archivoBase));
+                        cajaLogo.dataset.viandaDetalleImgLista = archivoBase;
+                    }
 
-            const cajaLogo = candidatos[0];
-            if (!cajaLogo) return;
-            if (cajaLogo.dataset.viandaDetalleImgLista === archivoBase && cajaLogo.querySelector("img")) return;
+                    function ejecutarParcheViandas() {
+                        aplicarFotosGrillaViandas();
+                    }
 
-            cajaLogo.innerHTML = "";
-            cajaLogo.style.background = "#ffffff";
-            cajaLogo.style.padding = "10px";
-            cajaLogo.style.display = "flex";
-            cajaLogo.style.alignItems = "center";
-            cajaLogo.style.justifyContent = "center";
-            cajaLogo.style.overflow = "hidden";
-            cajaLogo.appendChild(crearImagenVianda(archivoBase, tituloEl ? tituloEl.textContent.trim() : archivoBase));
-            cajaLogo.dataset.viandaDetalleImgLista = archivoBase;
-        }
+                    ejecutarParcheViandas();
+                    document.addEventListener("DOMContentLoaded", ejecutarParcheViandas);
+                    window.addEventListener("load", ejecutarParcheViandas);
 
-        function ejecutarParcheViandas() {
-            aplicarFotosGrillaViandas();
-        }
+                    const observer = new MutationObserver(() => {
+                        aplicarFotosGrillaViandas();
+                    });
 
-        ejecutarParcheViandas();
-        document.addEventListener("DOMContentLoaded", ejecutarParcheViandas);
-        window.addEventListener("load", ejecutarParcheViandas);
+                    const observarContenedores = () => {
+                        const grid = document.getElementById("viandas-cards-grid");
+                        const detalle = document.getElementById("vianda-detail-content");
+                        if (grid) observer.observe(grid, { childList: true, subtree: true });
+                        if (detalle) observer.observe(detalle, { childList: true, subtree: true });
+                    };
 
-       const observer = new MutationObserver(() => {
-        aplicarFotosGrillaViandas();
-       });
-
-        const observarContenedores = () => {
-            const grid = document.getElementById("viandas-cards-grid");
-            const detalle = document.getElementById("vianda-detail-content");
-            if (grid) observer.observe(grid, { childList: true, subtree: true });
-            if (detalle) observer.observe(detalle, { childList: true, subtree: true });
-        };
-
-        observarContenedores();
-        document.addEventListener("DOMContentLoaded", observarContenedores);
-    })();
-</script>
+                    observarContenedores();
+                    document.addEventListener("DOMContentLoaded", observarContenedores);
+                })();
+        </script>
 
         <!-- VISTA DE LIBRERÍA (CONTACTO SALVADOR + ARTÍCULOS CON WHATSAPP) -->
-<section id="libreria-view" class="hidden mb-16">
-    <div
-        class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
-        <button id="lib-back-btn" type="button" onclick="showMainPortal('inicio')"
-            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
-            <span>← Volver</span>
-        </button>
+        <section id="libreria-view" class="hidden mb-16">
+            <div
+                class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
+                <button id="lib-back-btn" type="button" onclick="showMainPortal('inicio')"
+                    class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
+                    <span>← Volver</span>
+                </button>
 
-        <div class="flex items-center gap-3">
-            <h2 id="lib-title" class="font-serif text-3xl sm:text-4xl font-bold text-tomato tracking-tight">Librería</h2>
-            <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-            </svg>
-        </div>
-        <div class="h-1 w-28 bg-tomato/20 rounded-full mb-9"></div>
+                <div class="flex items-center gap-3">
+                    <h2 id="lib-title" class="font-serif text-3xl sm:text-4xl font-bold text-tomato tracking-tight">
+                        Librería</h2>
+                    <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                        aria-hidden="true">
+                        <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+                    </svg>
+                </div>
+                <div class="h-1 w-28 bg-tomato/20 rounded-full mb-9"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Columna Izquierda: Perfil y Datos de Salvador -->
-            <div class="lg:col-span-4 bg-white rounded-[2rem] p-7 border border-blush/15 shadow-2xs">
-                <div class="flex flex-col items-center text-center mb-6">
-                    <div class="w-32 h-32 rounded-full p-1.5 bg-gradient-to-tr from-blush via-princeton to-vanilla mb-4 shadow-xs">
-                        <div class="w-full h-full rounded-full overflow-hidden bg-softpink">
-                            <img src="LIB1.jpg" alt="Salvador" data-ext-idx="0"
-                                onerror="reintentarExtensionLibreria(this, 'LIB1')"
-                                class="w-full h-full object-cover object-top">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Columna Izquierda: Perfil y Datos de Salvador -->
+                    <div class="lg:col-span-4 bg-white rounded-[2rem] p-7 border border-blush/15 shadow-2xs">
+                        <div class="flex flex-col items-center text-center mb-6">
+                            <div
+                                class="w-32 h-32 rounded-full p-1.5 bg-gradient-to-tr from-blush via-princeton to-vanilla mb-4 shadow-xs">
+                                <div class="w-full h-full rounded-full overflow-hidden bg-softpink">
+                                    <img src="LIB1.jpg" alt="Salvador" data-ext-idx="0"
+                                        onerror="reintentarExtensionLibreria(this, 'LIB1')"
+                                        class="w-full h-full object-cover object-top">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3 text-sm text-[#4A3F3F] mb-6">
+                            <p><strong id="lib-label-name" class="text-[#2D2424]">Nombre</strong>: Salvador</p>
+                            <p><strong id="lib-label-phone" class="text-[#2D2424]">Teléfono</strong>: 3547 570898</p>
+                            <div
+                                class="flex items-center justify-between gap-2 bg-cream px-3.5 py-2.5 rounded-2xl border border-blush/15">
+                                <p><strong id="lib-label-alias" class="text-[#2D2424]">Alias</strong>: <span
+                                        class="font-mono font-bold text-tomato">salvamelo</span></p>
+                                <button type="button" onclick="copyAlias()"
+                                    class="text-[11px] font-bold uppercase tracking-wider bg-softpink hover:bg-tomato text-tomato hover:text-white px-3 py-1 rounded-full transition-colors cursor-pointer">
+                                    <span id="lib-copy-label">Copiar</span>
+                                </button>
+                            </div>
+                            <div class="pt-2">
+                                <p class="font-bold text-[#2D2424] mb-1"><span id="lib-label-desc">Descripción</span>:
+                                </p>
+                                <p id="lib-desc-p1" class="leading-relaxed mb-1.5">Podés conseguir estos productos y
+                                    muchos más.</p>
+                                <p id="lib-desc-p2" class="leading-relaxed">Además, realizo fotocopias blanco y negro, a
+                                    color, stickers, entre otros.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <a href="tel:3547570898"
+                                class="flex-1 inline-flex items-center justify-center gap-2 bg-tomato hover:bg-[#a6222a] text-white text-xs font-bold px-4 py-3 rounded-full transition-colors">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                                <span id="lib-call-btn">Llamar</span>
+                            </a>
+                            <a id="lib-direct-wa-btn" href="https://api.whatsapp.com/send?phone=5493547570898"
+                                target="_blank" rel="noopener noreferrer"
+                                class="flex-1 inline-flex items-center justify-center gap-2 bg-olive hover:bg-[#847f19] text-white text-xs font-bold px-4 py-3 rounded-full transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>WhatsApp</span>
+                            </a>
                         </div>
                     </div>
-                </div>
 
-                <div class="space-y-3 text-sm text-[#4A3F3F] mb-6">
-                    <p><strong id="lib-label-name" class="text-[#2D2424]">Nombre</strong>: Salvador</p>
-                    <p><strong id="lib-label-phone" class="text-[#2D2424]">Teléfono</strong>: 3547 570898</p>
-                    <div class="flex items-center justify-between gap-2 bg-cream px-3.5 py-2.5 rounded-2xl border border-blush/15">
-                        <p><strong id="lib-label-alias" class="text-[#2D2424]">Alias</strong>: <span
-                                class="font-mono font-bold text-tomato">salvamelo</span></p>
-                        <button type="button" onclick="copyAlias()"
-                            class="text-[11px] font-bold uppercase tracking-wider bg-softpink hover:bg-tomato text-tomato hover:text-white px-3 py-1 rounded-full transition-colors cursor-pointer">
-                            <span id="lib-copy-label">Copiar</span>
-                        </button>
-                    </div>
-                    <div class="pt-2">
-                        <p class="font-bold text-[#2D2424] mb-1"><span id="lib-label-desc">Descripción</span>:</p>
-                        <p id="lib-desc-p1" class="leading-relaxed mb-1.5">Podés conseguir estos productos y muchos más.</p>
-                        <p id="lib-desc-p2" class="leading-relaxed">Además, realizo fotocopias blanco y negro, a color, stickers, entre otros.</p>
+                    <!-- Columna Derecha: Grilla de Productos -->
+                    <div id="libreria-products-grid"
+                        class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+                        <!-- Renderizado dinámicamente por JS -->
                     </div>
                 </div>
-
-                <div class="flex flex-wrap gap-2.5">
-                    <a href="tel:3547570898"
-                        class="flex-1 inline-flex items-center justify-center gap-2 bg-tomato hover:bg-[#a6222a] text-white text-xs font-bold px-4 py-3 rounded-full transition-colors">
-                        <i data-lucide="phone" class="w-4 h-4"></i>
-                        <span id="lib-call-btn">Llamar</span>
-                    </a>
-                    <a id="lib-direct-wa-btn" href="https://api.whatsapp.com/send?phone=5493547570898"
-                        target="_blank" rel="noopener noreferrer"
-                        class="flex-1 inline-flex items-center justify-center gap-2 bg-olive hover:bg-[#847f19] text-white text-xs font-bold px-4 py-3 rounded-full transition-colors">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        <span>WhatsApp</span>
-                    </a>
-                </div>
             </div>
+        </section>
 
-            <!-- Columna Derecha: Grilla de Productos -->
-            <div id="libreria-products-grid"
-                class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-                <!-- Renderizado dinámicamente por JS -->
-            </div>
-        </div>
-    </div>
-</section>
+        <script>
+            const RUTA_LIBRERIA = ""; // Imágenes en la raíz junto al index
+            const EXTENSIONES_LIB = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
+            const TELEFONO_WA_SALVADOR = "5493547570898";
 
-<script>
-    const RUTA_LIBRERIA = ""; // Imágenes en la raíz junto al index
-    const EXTENSIONES_LIB = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
-    const TELEFONO_WA_SALVADOR = "5493547570898";
-
-    function construirRutaLib(nombreBase, ext) {
-        return RUTA_LIBRERIA ? `${RUTA_LIBRERIA}/${nombreBase}${ext}` : `${nombreBase}${ext}`;
-    }
-
-    function reintentarExtensionLibreria(img, nombreBase) {
-        const idx = Number(img.dataset.extIdx || 0) + 1;
-        if (idx < EXTENSIONES_LIB.length) {
-            img.dataset.extIdx = idx;
-            img.src = construirRutaLib(nombreBase, EXTENSIONES_LIB[idx]);
-        } else {
-            const tarjeta = img.closest("[data-lib-card]");
-            if (tarjeta) {
-                tarjeta.style.display = "none";
-            } else {
-                img.style.display = "none";
+            function construirRutaLib(nombreBase, ext) {
+                return RUTA_LIBRERIA ? `${RUTA_LIBRERIA}/${nombreBase}${ext}` : `${nombreBase}${ext}`;
             }
-        }
-    }
 
-    // Todos los productos de librería ordenados (LIB2 a LIB16)
-    const articulosLibreria = [
-        { nombre: "Afiches", foto: "LIB2", bg: "bg-softpink" },
-        { nombre: "afiches y gomaeva", foto: "LIB3", bg: "bg-vanilla/50" },
-        { nombre: "Láminas y materiales", foto: "LIB4", bg: "bg-cream" },
-        { nombre: "Lapiceras", foto: "LIB5", bg: "bg-softpink" },
-        { nombre: "Portaminas", foto: "LIB6", bg: "bg-vanilla/50" },
-        { nombre: "Resaltadores y marcadores", foto: "LIB7", bg: "bg-cream" },
-        { nombre: "Fibrones", foto: "LIB8", bg: "bg-softpink" },
-        { nombre: "Lapiceras", foto: "LIB9", bg: "bg-vanilla/50" },
-        { nombre: "Geometría", foto: "LIB10", bg: "bg-cream" },
-        { nombre: "Reglas y artículos", foto: "LIB11", bg: "bg-softpink" },
-        { nombre: "Hojas de carpeta", foto: "LIB12", bg: "bg-vanilla/50" },
-        { nombre: "Apuntes y guías", foto: "LIB13", bg: "bg-cream" },
-        { nombre: "Fotocopias y material impreso", foto: "LIB14", bg: "bg-softpink" },
-        { nombre: "Pizarra", foto: "LIB15", bg: "bg-vanilla/50" },
-        { nombre: "Cartulinas", foto: "LIB16", bg: "bg-cream" }
-    ];
+            function reintentarExtensionLibreria(img, nombreBase) {
+                const idx = Number(img.dataset.extIdx || 0) + 1;
+                if (idx < EXTENSIONES_LIB.length) {
+                    img.dataset.extIdx = idx;
+                    img.src = construirRutaLib(nombreBase, EXTENSIONES_LIB[idx]);
+                } else {
+                    const tarjeta = img.closest("[data-lib-card]");
+                    if (tarjeta) {
+                        tarjeta.style.display = "none";
+                    } else {
+                        img.style.display = "none";
+                    }
+                }
+            }
 
-    function renderizarArticulosLibreria() {
-        const grid = document.getElementById("libreria-products-grid");
-        if (!grid) return;
+            // Todos los productos de librería ordenados (LIB2 a LIB16)
+            const articulosLibreria = [
+                { nombre: "Afiches", foto: "LIB2", bg: "bg-softpink" },
+                { nombre: "afiches y gomaeva", foto: "LIB3", bg: "bg-vanilla/50" },
+                { nombre: "Láminas y materiales", foto: "LIB4", bg: "bg-cream" },
+                { nombre: "Lapiceras", foto: "LIB5", bg: "bg-softpink" },
+                { nombre: "Portaminas", foto: "LIB6", bg: "bg-vanilla/50" },
+                { nombre: "Resaltadores y marcadores", foto: "LIB7", bg: "bg-cream" },
+                { nombre: "Fibrones", foto: "LIB8", bg: "bg-softpink" },
+                { nombre: "Lapiceras", foto: "LIB9", bg: "bg-vanilla/50" },
+                { nombre: "Geometría", foto: "LIB10", bg: "bg-cream" },
+                { nombre: "Reglas y artículos", foto: "LIB11", bg: "bg-softpink" },
+                { nombre: "Hojas de carpeta", foto: "LIB12", bg: "bg-vanilla/50" },
+                { nombre: "Apuntes y guías", foto: "LIB13", bg: "bg-cream" },
+                { nombre: "Fotocopias y material impreso", foto: "LIB14", bg: "bg-softpink" },
+                { nombre: "Pizarra", foto: "LIB15", bg: "bg-vanilla/50" },
+                { nombre: "Cartulinas", foto: "LIB16", bg: "bg-cream" }
+            ];
 
-        grid.innerHTML = articulosLibreria.map((item) => {
-            const rutaImg = construirRutaLib(item.foto, EXTENSIONES_LIB[0]);
-            const mensajeWa = encodeURIComponent(`Hola Salvador! Quería consultar precio por: ${item.nombre}`);
-            return `
+            function renderizarArticulosLibreria() {
+                const grid = document.getElementById("libreria-products-grid");
+                if (!grid) return;
+
+                grid.innerHTML = articulosLibreria.map((item) => {
+                    const rutaImg = construirRutaLib(item.foto, EXTENSIONES_LIB[0]);
+                    const mensajeWa = encodeURIComponent(`Hola Salvador! Quería consultar precio por: ${item.nombre}`);
+                    return `
                 <article data-lib-card class="bg-white rounded-[1.5rem] p-4 border border-blush/15 shadow-2xs flex flex-col justify-between">
                     <div>
                         <div class="w-full aspect-square rounded-2xl ${item.bg} overflow-hidden mb-3 flex items-center justify-center">
@@ -950,243 +956,245 @@
                     </a>
                 </article>
             `;
-        }).join("");
-    }
+                }).join("");
+            }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", renderizarArticulosLibreria);
-    } else {
-        renderizarArticulosLibreria();
-    }
-</script>
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", renderizarArticulosLibreria);
+            } else {
+                renderizarArticulosLibreria();
+            }
+        </script>
 
         <!-- VISTA DE BIBLIOTECA (BIBLIOTECARIOS + TABLA DE HORARIOS + 5 RECURSOS FIJOS) -->
-<section id="biblioteca-view" class="hidden mb-16">
-    <div
-        class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
-        <button id="bib-back-btn" onclick="showMainPortal('inicio')"
-            class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
-            <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span id="bib-back-label">Volver al inicio</span>
-        </button>
+        <section id="biblioteca-view" class="hidden mb-16">
+            <div
+                class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
+                <button id="bib-back-btn" onclick="showMainPortal('inicio')"
+                    class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span id="bib-back-label">Volver al inicio</span>
+                </button>
 
-        <div class="flex items-center gap-3 mb-3">
-            <h2 id="bib-title" class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">
-                Biblioteca</h2>
-            <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
-                aria-hidden="true">
-                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-            </svg>
-        </div>
-        <div class="h-1 w-28 bg-tomato/20 rounded-full mb-10"></div>
+                <div class="flex items-center gap-3 mb-3">
+                    <h2 id="bib-title" class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">
+                        Biblioteca</h2>
+                    <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                        aria-hidden="true">
+                        <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+                    </svg>
+                </div>
+                <div class="h-1 w-28 bg-tomato/20 rounded-full mb-10"></div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-            <!-- Columna Izquierda: Dos Bibliotecarios lado a lado -->
-            <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5">
-                
-                <!-- Bibliotecario 1: Matías Vivas -->
-<div
-    class="bg-white rounded-[1.75rem] p-5 border border-blush/15 flex flex-col items-center text-center shadow-2xs select-none">
-    <div
-        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-blush via-vanilla to-princeton mb-4 shadow-xs">
-        <div class="w-full h-full rounded-full overflow-hidden bg-softpink relative flex items-center justify-center">
-            <img id="bib-foto-1" src="BIB1.jpg" alt="Matías Vivas"
-                class="w-full h-full object-cover object-top">
-            <svg id="bib-svg-1" viewBox="0 0 160 160" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg"
-                aria-label="Matías Vivas">
-                <rect width="160" height="160" fill="#FCE8EC" />
-                <rect x="16" y="24" width="22" height="115" rx="4" fill="#F3D0D8" />
-                <rect x="122" y="28" width="22" height="110" rx="4" fill="#F3D0D8" />
-                <path d="M30 160C30 132 50 118 80 118C110 118 130 132 130 160H30Z"
-                    fill="#232B2E" />
-                <polygon points="68,118 80,132 92,118" fill="#FFFFFF" />
-                <rect x="69" y="96" width="22" height="26" rx="10" fill="#E8B89A" />
-                <path
-                    d="M48 64C48 41 62 28 80 28C98 28 112 41 112 64C112 70 110 76 107 80H53C50 76 48 70 48 64Z"
-                    fill="#262020" />
-                <path
-                    d="M53 60C53 45 64 36 80 36C96 36 107 45 107 60V75C107 92 95 104 80 104C65 104 53 92 53 75V60Z"
-                    fill="#F2C6A8" />
-                <circle cx="67" cy="63" r="3" fill="#231D1D" />
-                <circle cx="93" cy="63" r="3" fill="#231D1D" />
-                <path d="M60 56C64 54 70 54 73 56" stroke="#262020" stroke-width="2.5"
-                    stroke-linecap="round" />
-                <path d="M87 56C90 54 96 54 100 56" stroke="#262020" stroke-width="2.5"
-                    stroke-linecap="round" />
-                <path d="M69 83C74 89 86 89 91 83" stroke="#FFFFFF" stroke-width="3"
-                    stroke-linecap="round" />
-            </svg>
-        </div>
-    </div>
-    <span id="bib-role-1"
-        class="text-[11px] font-extrabold uppercase tracking-wider text-tomato leading-tight mb-1">
-        NOMBRE Y APELLIDO:
-    </span>
-    <p class="font-semibold text-sm sm:text-base text-[#2D2424]">Matías Vivas</p>
-</div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
+                    <!-- Columna Izquierda: Dos Bibliotecarios lado a lado -->
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4 sm:gap-5">
 
-                <!-- Bibliotecario 2: Víctor Vella -->
-                <div
-                    class="bg-white rounded-[1.75rem] p-5 border border-olive/20 flex flex-col items-center text-center shadow-2xs select-none">
-                    <div
-                        class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-olive via-vanilla to-princeton mb-4 shadow-xs">
-                        <div class="w-full h-full rounded-full overflow-hidden bg-vanilla/40 relative flex items-center justify-center">
-                            <img id="bib-foto-2" src="BIB2.jpg" alt="Víctor Vella" data-ext-idx="0"
-                                onerror="reintentarExtensionBiblioteca(this, 'BIB2', 'bib-svg-2')"
-                                class="w-full h-full object-cover object-top">
-                            <svg id="bib-svg-2" viewBox="0 0 160 160" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg"
-                                aria-label="Víctor Vella">
-                                <rect width="160" height="160" fill="#FCE9AB" fill-opacity="0.45" />
-                                <rect x="20" y="22" width="120" height="62" rx="8" fill="#FFFFFF"
-                                    fill-opacity="0.7" />
-                                <path d="M30 160C30 132 50 118 80 118C110 118 130 132 130 160H30Z"
-                                    fill="#4A5256" />
-                                <rect x="69" y="96" width="22" height="26" rx="10" fill="#E3B193" />
-                                <path
-                                    d="M48 64C48 42 62 30 80 30C98 30 112 42 112 64C112 70 110 75 107 79H53C50 75 48 70 48 64Z"
-                                    fill="#3B3535" />
-                                <path
-                                    d="M53 60C53 45 64 36 80 36C96 36 107 45 107 60V75C107 92 95 104 80 104C65 104 53 92 53 75V60Z"
-                                    fill="#EBC0A3" />
-                                <rect x="57" y="57" width="19" height="12" rx="3" fill="none" stroke="#231D1D"
-                                    stroke-width="2.2" />
-                                <rect x="84" y="57" width="19" height="12" rx="3" fill="none" stroke="#231D1D"
-                                    stroke-width="2.2" />
-                                <line x1="76" y1="62" x2="84" y2="62" stroke="#231D1D" stroke-width="2.2" />
-                                <circle cx="66.5" cy="63" r="2.5" fill="#231D1D" />
-                                <circle cx="93.5" cy="63" r="2.5" fill="#231D1D" />
-                                <path d="M70 83C74 88 86 88 90 83" stroke="#FFFFFF" stroke-width="2.8"
-                                    stroke-linecap="round" />
-                                <ellipse cx="95" cy="136" rx="14" ry="16" fill="#5C3D2E" />
-                                <ellipse cx="95" cy="122" rx="12" ry="4" fill="#9E9820" />
-                                <line x1="99" y1="122" x2="112" y2="105" stroke="#D4D4D4" stroke-width="3"
-                                    stroke-linecap="round" />
-                            </svg>
+                        <!-- Bibliotecario 1: Matías Vivas -->
+                        <div
+                            class="bg-white rounded-[1.75rem] p-5 border border-blush/15 flex flex-col items-center text-center shadow-2xs select-none">
+                            <div
+                                class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-blush via-vanilla to-princeton mb-4 shadow-xs">
+                                <div
+                                    class="w-full h-full rounded-full overflow-hidden bg-softpink relative flex items-center justify-center">
+                                    <img id="bib-foto-1" src="BIB1.jpg" alt="Matías Vivas"
+                                        class="w-full h-full object-cover object-top">
+                                    <svg id="bib-svg-1" viewBox="0 0 160 160" class="w-full h-full hidden"
+                                        xmlns="http://www.w3.org/2000/svg" aria-label="Matías Vivas">
+                                        <rect width="160" height="160" fill="#FCE8EC" />
+                                        <rect x="16" y="24" width="22" height="115" rx="4" fill="#F3D0D8" />
+                                        <rect x="122" y="28" width="22" height="110" rx="4" fill="#F3D0D8" />
+                                        <path d="M30 160C30 132 50 118 80 118C110 118 130 132 130 160H30Z"
+                                            fill="#232B2E" />
+                                        <polygon points="68,118 80,132 92,118" fill="#FFFFFF" />
+                                        <rect x="69" y="96" width="22" height="26" rx="10" fill="#E8B89A" />
+                                        <path
+                                            d="M48 64C48 41 62 28 80 28C98 28 112 41 112 64C112 70 110 76 107 80H53C50 76 48 70 48 64Z"
+                                            fill="#262020" />
+                                        <path
+                                            d="M53 60C53 45 64 36 80 36C96 36 107 45 107 60V75C107 92 95 104 80 104C65 104 53 92 53 75V60Z"
+                                            fill="#F2C6A8" />
+                                        <circle cx="67" cy="63" r="3" fill="#231D1D" />
+                                        <circle cx="93" cy="63" r="3" fill="#231D1D" />
+                                        <path d="M60 56C64 54 70 54 73 56" stroke="#262020" stroke-width="2.5"
+                                            stroke-linecap="round" />
+                                        <path d="M87 56C90 54 96 54 100 56" stroke="#262020" stroke-width="2.5"
+                                            stroke-linecap="round" />
+                                        <path d="M69 83C74 89 86 89 91 83" stroke="#FFFFFF" stroke-width="3"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <span id="bib-role-1"
+                                class="text-[11px] font-extrabold uppercase tracking-wider text-tomato leading-tight mb-1">
+                                NOMBRE Y APELLIDO:
+                            </span>
+                            <p class="font-semibold text-sm sm:text-base text-[#2D2424]">Matías Vivas</p>
+                        </div>
+
+                        <!-- Bibliotecario 2: Víctor Vella -->
+                        <div
+                            class="bg-white rounded-[1.75rem] p-5 border border-olive/20 flex flex-col items-center text-center shadow-2xs select-none">
+                            <div
+                                class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-gradient-to-tr from-olive via-vanilla to-princeton mb-4 shadow-xs">
+                                <div
+                                    class="w-full h-full rounded-full overflow-hidden bg-vanilla/40 relative flex items-center justify-center">
+                                    <img id="bib-foto-2" src="BIB2.jpg" alt="Víctor Vella" data-ext-idx="0"
+                                        onerror="reintentarExtensionBiblioteca(this, 'BIB2', 'bib-svg-2')"
+                                        class="w-full h-full object-cover object-top">
+                                    <svg id="bib-svg-2" viewBox="0 0 160 160" class="w-full h-full hidden"
+                                        xmlns="http://www.w3.org/2000/svg" aria-label="Víctor Vella">
+                                        <rect width="160" height="160" fill="#FCE9AB" fill-opacity="0.45" />
+                                        <rect x="20" y="22" width="120" height="62" rx="8" fill="#FFFFFF"
+                                            fill-opacity="0.7" />
+                                        <path d="M30 160C30 132 50 118 80 118C110 118 130 132 130 160H30Z"
+                                            fill="#4A5256" />
+                                        <rect x="69" y="96" width="22" height="26" rx="10" fill="#E3B193" />
+                                        <path
+                                            d="M48 64C48 42 62 30 80 30C98 30 112 42 112 64C112 70 110 75 107 79H53C50 75 48 70 48 64Z"
+                                            fill="#3B3535" />
+                                        <path
+                                            d="M53 60C53 45 64 36 80 36C96 36 107 45 107 60V75C107 92 95 104 80 104C65 104 53 92 53 75V60Z"
+                                            fill="#EBC0A3" />
+                                        <rect x="57" y="57" width="19" height="12" rx="3" fill="none" stroke="#231D1D"
+                                            stroke-width="2.2" />
+                                        <rect x="84" y="57" width="19" height="12" rx="3" fill="none" stroke="#231D1D"
+                                            stroke-width="2.2" />
+                                        <line x1="76" y1="62" x2="84" y2="62" stroke="#231D1D" stroke-width="2.2" />
+                                        <circle cx="66.5" cy="63" r="2.5" fill="#231D1D" />
+                                        <circle cx="93.5" cy="63" r="2.5" fill="#231D1D" />
+                                        <path d="M70 83C74 88 86 88 90 83" stroke="#FFFFFF" stroke-width="2.8"
+                                            stroke-linecap="round" />
+                                        <ellipse cx="95" cy="136" rx="14" ry="16" fill="#5C3D2E" />
+                                        <ellipse cx="95" cy="122" rx="12" ry="4" fill="#9E9820" />
+                                        <line x1="99" y1="122" x2="112" y2="105" stroke="#D4D4D4" stroke-width="3"
+                                            stroke-linecap="round" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <span id="bib-role-2"
+                                class="text-[11px] font-extrabold uppercase tracking-wider text-tomato leading-tight mb-1">
+                                NOMBRE Y APELLIDO:
+                            </span>
+                            <p class="font-semibold text-sm sm:text-base text-[#2D2424]">Víctor Vella</p>
                         </div>
                     </div>
-                    <span id="bib-role-2"
-                        class="text-[11px] font-extrabold uppercase tracking-wider text-tomato leading-tight mb-1">
-                        NOMBRE Y APELLIDO:
-                    </span>
-                    <p class="font-semibold text-sm sm:text-base text-[#2D2424]">Víctor Vella</p>
-                </div>
-            </div>
 
-            <!-- Columna Derecha: Tabla de Horarios -->
-            <div class="lg:col-span-7">
-                <h3 id="bib-schedule-title"
-                    class="font-serif text-2xl sm:text-3xl font-bold text-tomato text-center tracking-wide uppercase mb-4">
-                    HORARIOS
-                </h3>
+                    <!-- Columna Derecha: Tabla de Horarios -->
+                    <div class="lg:col-span-7">
+                        <h3 id="bib-schedule-title"
+                            class="font-serif text-2xl sm:text-3xl font-bold text-tomato text-center tracking-wide uppercase mb-4">
+                            HORARIOS
+                        </h3>
 
-                <div class="bg-white rounded-[1.75rem] border border-tomato/15 overflow-hidden shadow-2xs">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-center border-collapse min-w-[540px]">
-                            <thead>
-                                <tr
-                                    class="bg-softpink/75 text-tomato text-xs font-extrabold uppercase tracking-wider">
-                                    <th id="bib-th-shift"
-                                        class="py-3.5 px-3 border-b border-r border-tomato/12">TURNO</th>
-                                    <th id="bib-th-mon" class="py-3.5 px-3 border-b border-r border-tomato/12">
-                                        LUNES</th>
-                                    <th id="bib-th-tue" class="py-3.5 px-3 border-b border-r border-tomato/12">
-                                        MARTES</th>
-                                    <th id="bib-th-wed" class="py-3.5 px-3 border-b border-r border-tomato/12">
-                                        MIÉRCOLES</th>
-                                    <th id="bib-th-thu" class="py-3.5 px-3 border-b border-r border-tomato/12">
-                                        JUEVES</th>
-                                    <th id="bib-th-fri" class="py-3.5 px-3 border-b border-tomato/12">VIERNES
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody class="text-xs sm:text-[13px] font-bold text-[#2D2424]">
-                                <tr class="border-b border-tomato/12">
-                                    <td id="bib-row-morning"
-                                        class="py-5 px-3 bg-cream font-extrabold text-tomato uppercase tracking-wider border-r border-tomato/12">
-                                        MAÑANA
-                                    </td>
-                                    <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
-                                        VÍCTOR<br>VELLA</td>
-                                    <td
-                                        class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
-                                        MATÍAS<br>VIVAS</td>
-                                    <td
-                                        class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
-                                        MATÍAS<br>VIVAS</td>
-                                    <td
-                                        class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
-                                        MATÍAS<br>VIVAS</td>
-                                    <td class="py-5 px-3 bg-softpink/30 text-[#4A252D]">MATÍAS<br>VIVAS</td>
-                                </tr>
-                                <tr>
-                                    <td id="bib-row-afternoon"
-                                        class="py-5 px-3 bg-cream font-extrabold text-tomato uppercase tracking-wider border-r border-tomato/12">
-                                        TARDE
-                                    </td>
-                                    <td
-                                        class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
-                                        MATÍAS<br>VIVAS</td>
-                                    <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
-                                        VÍCTOR<br>VELLA</td>
-                                    <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
-                                        VÍCTOR<br>VELLA</td>
-                                    <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
-                                        VÍCTOR<br>VELLA</td>
-                                    <td class="py-5 px-3 bg-olive/10 text-[#3B3A12]">VÍCTOR<br>VELLA</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="bg-white rounded-[1.75rem] border border-tomato/15 overflow-hidden shadow-2xs">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-center border-collapse min-w-[540px]">
+                                    <thead>
+                                        <tr
+                                            class="bg-softpink/75 text-tomato text-xs font-extrabold uppercase tracking-wider">
+                                            <th id="bib-th-shift"
+                                                class="py-3.5 px-3 border-b border-r border-tomato/12">TURNO</th>
+                                            <th id="bib-th-mon" class="py-3.5 px-3 border-b border-r border-tomato/12">
+                                                LUNES</th>
+                                            <th id="bib-th-tue" class="py-3.5 px-3 border-b border-r border-tomato/12">
+                                                MARTES</th>
+                                            <th id="bib-th-wed" class="py-3.5 px-3 border-b border-r border-tomato/12">
+                                                MIÉRCOLES</th>
+                                            <th id="bib-th-thu" class="py-3.5 px-3 border-b border-r border-tomato/12">
+                                                JUEVES</th>
+                                            <th id="bib-th-fri" class="py-3.5 px-3 border-b border-tomato/12">VIERNES
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-xs sm:text-[13px] font-bold text-[#2D2424]">
+                                        <tr class="border-b border-tomato/12">
+                                            <td id="bib-row-morning"
+                                                class="py-5 px-3 bg-cream font-extrabold text-tomato uppercase tracking-wider border-r border-tomato/12">
+                                                MAÑANA
+                                            </td>
+                                            <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
+                                                VÍCTOR<br>VELLA</td>
+                                            <td
+                                                class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
+                                                MATÍAS<br>VIVAS</td>
+                                            <td
+                                                class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
+                                                MATÍAS<br>VIVAS</td>
+                                            <td
+                                                class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
+                                                MATÍAS<br>VIVAS</td>
+                                            <td class="py-5 px-3 bg-softpink/30 text-[#4A252D]">MATÍAS<br>VIVAS</td>
+                                        </tr>
+                                        <tr>
+                                            <td id="bib-row-afternoon"
+                                                class="py-5 px-3 bg-cream font-extrabold text-tomato uppercase tracking-wider border-r border-tomato/12">
+                                                TARDE
+                                            </td>
+                                            <td
+                                                class="py-5 px-3 border-r border-tomato/10 bg-softpink/30 text-[#4A252D]">
+                                                MATÍAS<br>VIVAS</td>
+                                            <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
+                                                VÍCTOR<br>VELLA</td>
+                                            <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
+                                                VÍCTOR<br>VELLA</td>
+                                            <td class="py-5 px-3 border-r border-tomato/10 bg-olive/10 text-[#3B3A12]">
+                                                VÍCTOR<br>VELLA</td>
+                                            <td class="py-5 px-3 bg-olive/10 text-[#3B3A12]">VÍCTOR<br>VELLA</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Fila Inferior: 5 Imágenes Fijas -->
+                <div id="biblioteca-resources-grid"
+                    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 select-none">
+                    <!-- Renderizado estáticamente por JS -->
+                </div>
             </div>
-        </div>
+        </section>
 
-        <!-- Fila Inferior: 5 Imágenes Fijas -->
-        <div id="biblioteca-resources-grid"
-            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 select-none">
-            <!-- Renderizado estáticamente por JS -->
-        </div>
-    </div>
-</section>
+        <script>
+            const RUTA_BIBLIOTECA = ""; // Imágenes en la raíz junto al index
+            const EXTENSIONES_BIB = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
 
-<script>
-    const RUTA_BIBLIOTECA = ""; // Imágenes en la raíz junto al index
-    const EXTENSIONES_BIB = [".jpg", ".jpeg", ".png", ".webp", ".JPG", ".JPEG", ".PNG", ".WEBP"];
+            const recursosFijosBiblioteca = [
+                { foto: "BIB3", titulo: "Notebooks y equipamiento" },
+                { foto: "BIB4", titulo: "Zapatilla y conexiones" },
+                { foto: "BIB5", titulo: "Reglas y escuadras" },
+                { foto: "BIB6", titulo: "Pantalla y estantería" },
+                { foto: "BIB7", titulo: "Espacio de biblioteca" }
+            ];
 
-    const recursosFijosBiblioteca = [
-        { foto: "BIB3", titulo: "Notebooks y equipamiento" },
-        { foto: "BIB4", titulo: "Zapatilla y conexiones" },
-        { foto: "BIB5", titulo: "Reglas y escuadras" },
-        { foto: "BIB6", titulo: "Pantalla y estantería" },
-        { foto: "BIB7", titulo: "Espacio de biblioteca" }
-    ];
-
-    function construirRutaBib(nombreBase, ext) {
-        const limpia = RUTA_BIBLIOTECA.replace(/^\/+|\/+$/g, "");
-        return limpia ? `${limpia}/${nombreBase}${ext}` : `${nombreBase}${ext}`;
-    }
-
-    function reintentarExtensionBiblioteca(img, nombreBase, fallbackSvgId) {
-        const idx = Number(img.dataset.extIdx || 0) + 1;
-        if (idx < EXTENSIONES_BIB.length) {
-            img.dataset.extIdx = idx;
-            img.src = construirRutaBib(nombreBase, EXTENSIONES_BIB[idx]);
-        } else {
-            img.classList.add("hidden");
-            if (fallbackSvgId) {
-                const svgEl = document.getElementById(fallbackSvgId);
-                if (svgEl) svgEl.classList.remove("hidden");
+            function construirRutaBib(nombreBase, ext) {
+                const limpia = RUTA_BIBLIOTECA.replace(/^\/+|\/+$/g, "");
+                return limpia ? `${limpia}/${nombreBase}${ext}` : `${nombreBase}${ext}`;
             }
-        }
-    }
 
-    function renderizarRecursosBiblioteca() {
-        const grid = document.getElementById("biblioteca-resources-grid");
-        if (!grid) return;
+            function reintentarExtensionBiblioteca(img, nombreBase, fallbackSvgId) {
+                const idx = Number(img.dataset.extIdx || 0) + 1;
+                if (idx < EXTENSIONES_BIB.length) {
+                    img.dataset.extIdx = idx;
+                    img.src = construirRutaBib(nombreBase, EXTENSIONES_BIB[idx]);
+                } else {
+                    img.classList.add("hidden");
+                    if (fallbackSvgId) {
+                        const svgEl = document.getElementById(fallbackSvgId);
+                        if (svgEl) svgEl.classList.remove("hidden");
+                    }
+                }
+            }
 
-        grid.innerHTML = recursosFijosBiblioteca.map((item) => {
-            const rutaInicial = construirRutaBib(item.foto, EXTENSIONES_BIB[0]);
-            return `
+            function renderizarRecursosBiblioteca() {
+                const grid = document.getElementById("biblioteca-resources-grid");
+                if (!grid) return;
+
+                grid.innerHTML = recursosFijosBiblioteca.map((item) => {
+                    const rutaInicial = construirRutaBib(item.foto, EXTENSIONES_BIB[0]);
+                    return `
                 <div class="bg-white rounded-[1.5rem] p-3 border border-blush/15 shadow-2xs flex flex-col items-center text-center">
                     <div class="w-full aspect-[4/3] rounded-2xl bg-cream/60 overflow-hidden mb-2.5 flex items-center justify-center">
                         <img
@@ -1200,58 +1208,58 @@
                     <p class="text-xs font-bold text-[#2D2424]">${item.titulo}</p>
                 </div>
             `;
-        }).join("");
-    }
+                }).join("");
+            }
 
-    function iniciarBiblioteca() {
-        renderizarRecursosBiblioteca();
-    }
+            function iniciarBiblioteca() {
+                renderizarRecursosBiblioteca();
+            }
 
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", iniciarBiblioteca);
-    } else {
-        iniciarBiblioteca();
-    }
-</script>
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", iniciarBiblioteca);
+            } else {
+                iniciarBiblioteca();
+            }
+        </script>
 
         <!-- VISTA DE RECONOCIMIENTOS (3 BOTONES DE ESTUDIANTES + PERFIL INDIVIDUAL CON FOTOS) -->
-<section id="reconocimientos-view" class="hidden mb-16">
-    <div
-        class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
-        <div id="reconocimientos-grid-container">
-            <button id="rec-home-btn" type="button" onclick="showMainPortal('inicio')"
-                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
-                <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                <span id="rec-home-label">Volver al inicio</span>
-            </button>
+        <section id="reconocimientos-view" class="hidden mb-16">
+            <div
+                class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
+                <div id="reconocimientos-grid-container">
+                    <button id="rec-home-btn" type="button" onclick="showMainPortal('inicio')"
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span id="rec-home-label">Volver al inicio</span>
+                    </button>
 
-            <div class="flex items-center gap-3 mb-3">
-                <h2 id="rec-main-title"
-                    class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">Reconocimientos
-                </h2>
-                <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
-                    aria-hidden="true">
-                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                </svg>
-            </div>
-            <div class="h-1 w-28 bg-tomato/20 rounded-full mb-9"></div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <h2 id="rec-main-title"
+                            class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">Reconocimientos
+                        </h2>
+                        <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                            aria-hidden="true">
+                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+                        </svg>
+                    </div>
+                    <div class="h-1 w-28 bg-tomato/20 rounded-full mb-9"></div>
 
-            <div id="reconocimientos-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Renderizado dinámicamente por JS -->
-            </div>
-        </div>
+                    <div id="reconocimientos-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Renderizado dinámicamente por JS -->
+                    </div>
+                </div>
 
-        <div id="reconocimiento-detail-container" class="hidden">
-            <button id="rec-back-btn" type="button" onclick="closeReconocimientoDetail()"
-                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-7 cursor-pointer">
-                <span>← Volver a Reconocimientos</span>
-            </button>
-            <div id="reconocimiento-detail-content">
-                <!-- Renderizado dinámicamente por JS -->
+                <div id="reconocimiento-detail-container" class="hidden">
+                    <button id="rec-back-btn" type="button" onclick="closeReconocimientoDetail()"
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-7 cursor-pointer">
+                        <span>← Volver a Reconocimientos</span>
+                    </button>
+                    <div id="reconocimiento-detail-content">
+                        <!-- Renderizado dinámicamente por JS -->
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
 
 
 
@@ -1396,25 +1404,32 @@
             </div>
         </section>
 
-        
+
 
         <!-- VISTA COMPLETA: NUESTRA EMPRESA -->
         <section id="empresa-view" class="hidden mb-16">
-            <div class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-blush/20 relative overflow-hidden">
-                <button id="emp-back-btn" type="button" onclick="volverDesdeEmpresa()" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
+            <div
+                class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-blush/20 relative overflow-hidden">
+                <button id="emp-back-btn" type="button" onclick="volverDesdeEmpresa()"
+                    class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
                     <span>← VOLVER</span>
                 </button>
 
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-4">
                     <div class="flex items-center gap-3">
-                        <h2 id="emp-main-title" class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight uppercase">NUESTRA EMPRESA</h2>
-                        <svg class="w-7 h-7 text-blush shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"/>
+                        <h2 id="emp-main-title"
+                            class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight uppercase">
+                            NUESTRA EMPRESA</h2>
+                        <svg class="w-7 h-7 text-blush shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                            aria-hidden="true">
+                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
                         </svg>
                     </div>
 
                     <div id="emp-tabs-bar" class="flex flex-wrap items-center gap-2">
-                        <button type="button" data-emp-tab="quienes" onclick="switchEmpresaTab('quienes')" class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer bg-tomato text-white shadow-2xs">Quiénes somos</button>
+                        <button type="button" data-emp-tab="quienes" onclick="switchEmpresaTab('quienes')"
+                            class="px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer bg-tomato text-white shadow-2xs">Quiénes
+                            somos</button>
                     </div>
                 </div>
                 <div class="h-1 w-full bg-blush/15 rounded-full mb-8"></div>
@@ -1424,70 +1439,85 @@
         </section>
 
         <!-- VISTA DE NOTICIAS -->
-<section id="noticias-view" class="hidden mb-16">
-    <div class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
-        <div id="noticias-grid-container">
-            <button id="not-home-btn" type="button" onclick="showMainPortal('inicio')"
-                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
-                <span>← Volver</span>
-            </button>
+        <section id="noticias-view" class="hidden mb-16">
+            <div
+                class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
+                <div id="noticias-grid-container">
+                    <button id="not-home-btn" type="button" onclick="showMainPortal('inicio')"
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
+                        <span>← Volver</span>
+                    </button>
 
-            <div class="flex items-center gap-3 mb-3">
-                <h2 id="not-main-title" class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">Noticias</h2>
-                <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
-                </svg>
-            </div>
-            <div class="h-1 w-28 bg-tomato/20 rounded-full mb-9"></div>
+                    <div class="flex items-center gap-3 mb-3">
+                        <h2 id="not-main-title"
+                            class="font-serif text-4xl sm:text-5xl font-bold text-tomato tracking-tight">Noticias</h2>
+                        <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                            aria-hidden="true">
+                            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+                        </svg>
+                    </div>
+                    <div class="h-1 w-28 bg-tomato/20 rounded-full mb-9"></div>
 
-            <div id="noticias-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Renderizado dinámicamente -->
-            </div>
-        </div>
+                    <div id="noticias-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Renderizado dinámicamente -->
+                    </div>
+                </div>
 
-        <div id="noticia-detail-container" class="hidden">
-            <button id="not-detail-back-btn" type="button" onclick="closeNoticiaDetail()"
-                class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-7 cursor-pointer">
-                <span>← Volver a Noticias</span>
-            </button>
-            <div id="noticia-detail-content">
-                <!-- Renderizado dinámicamente -->
+                <div id="noticia-detail-container" class="hidden">
+                    <button id="not-detail-back-btn" type="button" onclick="closeNoticiaDetail()"
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-7 cursor-pointer">
+                        <span>← Volver a Noticias</span>
+                    </button>
+                    <div id="noticia-detail-content">
+                        <!-- Renderizado dinámicamente -->
+                    </div>
+                </div>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
 
         <!-- VISTA DEL CUESTIONARIO VOCACIONAL -->
         <section id="cuestionario-vocab-view" class="hidden mb-16">
-            <div class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
+            <div
+                class="bg-cream/95 backdrop-blur-xs rounded-[2.25rem] p-7 sm:p-12 border border-tomato/12 relative overflow-hidden">
                 <button id="quest-back-btn" type="button" onclick="showMainPortal('inicio')"
                     class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-tomato bg-softpink hover:bg-tomato hover:text-white px-4 py-2.5 rounded-full transition-colors mb-6 cursor-pointer">
                     <span>← Volver</span>
                 </button>
 
                 <div class="flex items-center gap-3 mb-3">
-                    <h2 id="quest-title" class="font-serif text-3xl sm:text-5xl font-bold text-tomato tracking-tight">Cuestionario de Intereses Vocacionales</h2>
-                    <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <h2 id="quest-title" class="font-serif text-3xl sm:text-5xl font-bold text-tomato tracking-tight">
+                        Cuestionario de Intereses Vocacionales</h2>
+                    <svg class="w-7 h-7 text-tomato shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                        aria-hidden="true">
                         <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
                     </svg>
                 </div>
                 <div class="h-1 w-28 bg-tomato/20 rounded-full mb-5"></div>
-                <p id="quest-subtitle" class="text-sm sm:text-base text-[#5C4E4E] max-w-3xl mb-8">Completá tus datos y respondé todas las afirmaciones para calcular tu puntaje en cada orientación.</p>
+                <p id="quest-subtitle" class="text-sm sm:text-base text-[#5C4E4E] max-w-3xl mb-8">Completá tus datos y
+                    respondé todas las afirmaciones para calcular tu puntaje en cada orientación.</p>
 
                 <form id="cuestionario-form" novalidate onsubmit="procesarCuestionario(event)">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                         <div>
-                            <label id="quest-label-nombre" for="quest-nombre" class="block text-xs font-bold uppercase tracking-wider text-[#2D2424] mb-1.5">Nombre *</label>
-                            <input id="quest-nombre" type="text" autocomplete="given-name" placeholder="Ingresá tu nombre"
+                            <label id="quest-label-nombre" for="quest-nombre"
+                                class="block text-xs font-bold uppercase tracking-wider text-[#2D2424] mb-1.5">Nombre
+                                *</label>
+                            <input id="quest-nombre" type="text" autocomplete="given-name"
+                                placeholder="Ingresá tu nombre"
                                 class="w-full rounded-2xl border border-tomato/20 bg-white px-4 py-3 text-sm focus:outline-none focus:border-tomato">
                         </div>
                         <div>
-                            <label id="quest-label-apellido" for="quest-apellido" class="block text-xs font-bold uppercase tracking-wider text-[#2D2424] mb-1.5">Apellido *</label>
-                            <input id="quest-apellido" type="text" autocomplete="family-name" placeholder="Ingresá tu apellido"
+                            <label id="quest-label-apellido" for="quest-apellido"
+                                class="block text-xs font-bold uppercase tracking-wider text-[#2D2424] mb-1.5">Apellido
+                                *</label>
+                            <input id="quest-apellido" type="text" autocomplete="family-name"
+                                placeholder="Ingresá tu apellido"
                                 class="w-full rounded-2xl border border-tomato/20 bg-white px-4 py-3 text-sm focus:outline-none focus:border-tomato">
                         </div>
                         <div>
-                            <label id="quest-label-curso" for="quest-curso" class="block text-xs font-bold uppercase tracking-wider text-[#2D2424] mb-1.5">Curso *</label>
+                            <label id="quest-label-curso" for="quest-curso"
+                                class="block text-xs font-bold uppercase tracking-wider text-[#2D2424] mb-1.5">Curso
+                                *</label>
                             <input id="quest-curso" type="text" placeholder="Ejemplo: 3° A"
                                 class="w-full rounded-2xl border border-tomato/20 bg-white px-4 py-3 text-sm focus:outline-none focus:border-tomato">
                         </div>
@@ -1503,7 +1533,8 @@
                     </button>
                 </form>
 
-                <div id="resultados-container" class="hidden mt-10 bg-white rounded-[2rem] p-6 sm:p-9 border border-tomato/12 shadow-2xs">
+                <div id="resultados-container"
+                    class="hidden mt-10 bg-white rounded-[2rem] p-6 sm:p-9 border border-tomato/12 shadow-2xs">
                     <h3 id="res-title" class="font-serif text-2xl sm:text-4xl font-bold text-tomato mb-2"></h3>
                     <p id="res-alumno" class="text-sm font-semibold text-[#4A3F3F] mb-4"></p>
                     <p id="res-subtitle" class="text-sm text-[#5C4E4E] mb-4"></p>
@@ -2888,12 +2919,12 @@
 
         // Datos completos de los 31 Profesores de Informática
         const informaticaProfesoresData = [
-            {name: 'Fabiana Roja', gender: 'F', photo: 'assets/img/roja.jpg', subjects: ['Lengua 4C.', 'Lengua 5C.', 'Lengua 6C.'], areas: ['humanistica'] },
-            {name: 'Silvana Sisti', gender: 'F', photo: 'assets/img/sisti.jpg', subjects: ['Biología 4C.'], areas: ['humanistica']},
-            { name: 'Laura Farías', gender: 'F', photo: 'assets/img/farias.jpg',subjects: ['Matemática 4C.', 'Matemática 5C.'], areas: ['cientifica'] },
-            { name: 'Miguel Martín', gender: 'M', photo: 'assets/img/martin.jpg',subjects: ['Laboratorio de Aplicaciones 4C.', 'Sistemas y Organizaciones 5C.', 'Laboratorio de Aplicaciones II 6C.', 'Bases de Datos 6C.'], areas: ['tecnica'] },
-            { name: 'Marcelo Liendo', gender: 'M', photo: 'assets/img/liendo.jpg',subjects: ['Educación Física 4C.', 'Educación Física 5C.'], areas: ['humanistica'] },
-            { name: 'Jorge Mira', gender: 'M', photo: 'assets/img/mira.jpg',subjects: ['Introducción a la Programación 4C.', 'Laboratorio de Sistemas Operativos 4C.', 'Laboratorio de Programación 6C.', 'Mantenimiento de Hardware 7C.'], areas: ['tecnica'] },
+            { name: 'Fabiana Roja', gender: 'F', photo: 'assets/img/roja.jpg', subjects: ['Lengua 4C.', 'Lengua 5C.', 'Lengua 6C.'], areas: ['humanistica'] },
+            { name: 'Silvana Sisti', gender: 'F', photo: 'assets/img/sisti.jpg', subjects: ['Biología 4C.'], areas: ['humanistica'] },
+            { name: 'Laura Farías', gender: 'F', photo: 'assets/img/farias.jpg', subjects: ['Matemática 4C.', 'Matemática 5C.'], areas: ['cientifica'] },
+            { name: 'Miguel Martín', gender: 'M', photo: 'assets/img/martin.jpg', subjects: ['Laboratorio de Aplicaciones 4C.', 'Sistemas y Organizaciones 5C.', 'Laboratorio de Aplicaciones II 6C.', 'Bases de Datos 6C.'], areas: ['tecnica'] },
+            { name: 'Marcelo Liendo', gender: 'M', photo: 'assets/img/liendo.jpg', subjects: ['Educación Física 4C.', 'Educación Física 5C.'], areas: ['humanistica'] },
+            { name: 'Jorge Mira', gender: 'M', photo: 'assets/img/mira.jpg', subjects: ['Introducción a la Programación 4C.', 'Laboratorio de Sistemas Operativos 4C.', 'Laboratorio de Programación 6C.', 'Mantenimiento de Hardware 7C.'], areas: ['tecnica'] },
             { name: 'Gabriela Luna', gender: 'F', photo: 'assets/img/luna.jpg', subjects: ['Inglés 4C.', 'Inglés Técnico 7C.'], areas: ['humanistica', 'cientifica'] },
             { name: 'Germán Masgoret', gender: 'M', photo: 'assets/img/masgoret.jpg', subjects: ['Geografía 4C.', 'Historia 5C.'], areas: ['humanistica'] },
             { name: 'Gabriela Orozco', gender: 'F', photo: 'assets/img/orozco.jpg', subjects: ['Física 4C.'], areas: ['cientifica'] },
@@ -2906,8 +2937,8 @@
             { name: 'Mauricio Sliakonis', gender: 'M', photo: 'assets/img/sliakonis.jpg', subjects: ['Educación Artística 5C.'], areas: ['humanistica'] },
             { name: 'Mariela Flores', gender: 'F', photo: 'assets/img/flores.jpg', subjects: ['Gestión de Datos 5C.'], areas: ['tecnica'] },
             { name: 'Federico Maidana', gender: 'M', photo: 'assets/img/maidana.jpg', subjects: ['Física 5C.'], areas: ['cientifica'] },
-            { name: 'Tamara Piccinni', gender: 'F', photo:'assets/img/piccinni.jpg', subjects: ['Laboratorio de Hardware 5C.', 'Formación Ambiente y Trabajo 7C.', 'Emprendimientos 7C.'], areas: ['tecnica', 'practica', 'cientifica'] },
-            { name: 'Víctor Vella', gender: 'M', photo: 'assets/img/vella.jpg', subjects:['Formación Cristiana y Proyecto de Vida 5C.'], areas:['pastoral'] },
+            { name: 'Tamara Piccinni', gender: 'F', photo: 'assets/img/piccinni.jpg', subjects: ['Laboratorio de Hardware 5C.', 'Formación Ambiente y Trabajo 7C.', 'Emprendimientos 7C.'], areas: ['tecnica', 'practica', 'cientifica'] },
+            { name: 'Víctor Vella', gender: 'M', photo: 'assets/img/vella.jpg', subjects: ['Formación Cristiana y Proyecto de Vida 5C.'], areas: ['pastoral'] },
             { name: 'Belén Heredia', gender: 'F', photo: 'assets/img/heredia.jpg', subjects: ['Psicología 5C.'], areas: ['humanistica'] },
             { name: 'María Torres', gender: 'F', photo: 'assets/img/torres.jpg', subjects: ['Recursos Humanos 6C.'], areas: ['cientifica'] },
             { name: 'Gladys Miranda', gender: 'F', photo: 'assets/img/miranda.jpg', subjects: ['Economía y Gestión de la Producción Industrial 6C.'], areas: ['cientifica'] },
@@ -3985,23 +4016,65 @@
                 paragraphs: { es: [], en: [] }
             },
             {
-                id: 'olimpiadas-informatica',
+                id: 'laboratorio-computacion',
                 borderClass: 'border-olive/25 hover:border-olive',
                 badgeClass: 'bg-olive/15 text-olive',
-                badge: { es: 'Olimpiadas', en: 'Olympiads' },
-                title: { es: 'Olimpiadas Informática', en: 'Computer Science Olympiad' },
-                subtitle: { es: 'Información sobre las olimpiadas de informática.', en: 'Information about the computer science olympiads.' },
-                paragraphs: { es: [], en: [] }
+                badge: { es: 'Proyecto educativo', en: 'Educational Project' },
+                title: { es: 'Laboratorio de Computación', en: 'Computing Lab' },
+                subtitle: {
+                    es: 'Un espacio para explorar la computación, la robótica y la tecnología por iniciativa propia.',
+                    en: 'A space to explore computing, robotics, and technology through students’ own initiative.'
+                },
+                hideComingSoon: true,
+                paragraphs: {
+                    es: [
+                        'En el laboratorio de computación existe un espacio de trabajo en el que los estudiantes pueden desarrollar sus intereses relacionados con la computación y la robótica. Los participantes lo hacen por propio interés y no por la calificación de ninguna materia, incluso fuera del horario de clase.',
+                        '<strong>Proyecto de microcontroladores</strong><br>Un grupo de compañeros del ciclo básico trabajó este año con microcontroladores como puerta de entrada a la robótica.<br><br><strong>Integrantes:</strong><br>• Clara Ortín (2.º A)<br>• Malena Santini (2.º A)<br>• Martina Aylén Silva Bulla (2.º A)<br>• Augusto Vilchez Santa María (2.º A)<br>• Elora Bianca Villarreal (2.º A)',
+                        '<strong>Proyecto de hardware y almacenamiento magnético</strong><br>Otro grupo de trabajo se enfocó en el hardware, desarmando y volviendo a armar dispositivos, pero no solo para manipular herramientas, sino también para estudiar su funcionamiento. Como cierre del proyecto, organizaron un seminario sobre almacenamiento magnético.<br><br><strong>Integrantes:</strong><br>• Jeremías Biazutti (3.º C)<br>• Oreste Ciccioli Rescala (3.º C)<br>• Gonzalo Córdoba Andreu (3.º C)<br>• Martiniano Murúa Abraham (3.º C)'
+                    ],
+                    en: [
+                        'The Computing Lab offers a workspace where students can develop their interests in computing and robotics. They participate out of their own interest, rather than for a grade in any subject, even outside regular class hours.',
+                        '<strong>Microcontroller Project</strong><br>This year, a group of lower secondary students worked with microcontrollers as an introduction to robotics.<br><br><strong>Members:</strong><br>• Clara Ortín (2nd A)<br>• Malena Santini (2nd A)<br>• Martina Aylén Silva Bulla (2nd A)<br>• Augusto Vilchez Santa María (2nd A)<br>• Elora Bianca Villarreal (2nd A)',
+                        '<strong>Hardware and Magnetic Storage Project</strong><br>Another group focused on hardware, taking devices apart and putting them back together, not only to handle tools but also to understand how the devices work. As the closing activity, they organized a seminar on magnetic storage.<br><br><strong>Members:</strong><br>• Jeremías Biazutti (3rd C)<br>• Oreste Ciccioli Rescala (3rd C)<br>• Gonzalo Córdoba Andreu (3rd C)<br>• Martiniano Murúa Abraham (3rd C)'
+                    ]
+                }
             },
             {
                 id: 'copa-robotica',
                 borderClass: 'border-blush/20 hover:border-tomato',
                 badgeClass: 'bg-softpink text-tomato',
                 badge: { es: 'Competencia', en: 'Competition' },
-                title: { es: 'Copa Robótica', en: 'Robotics Cup' },
-                subtitle: { es: 'Información sobre la Copa Robótica.', en: 'Information about the Robotics Cup.' },
-                paragraphs: { es: [], en: [] }
+                title: { es: 'Copa Robótica Educabot 2026', en: 'Educabot Robotics Cup 2026' },
+                subtitle: {
+                    es: 'Una experiencia nacional de robótica e inteligencia artificial que llevó a nuestro equipo Zener hasta la Semifinal Provincial.',
+                    en: 'A national robotics and artificial intelligence competition that took our Zener team to the Provincial Semifinal.'
+                },
+                paragraphs: {
+                    es: [
+                        'La Copa Robótica es una competencia nacional de robótica e inteligencia artificial para estudiantes secundarios. Este año participaron más de 15.000 estudiantes de 1.386 escuelas de todo el país.',
+                        'Nuestro equipo Zener superó las etapas clasificatorias y llegó a la Semifinal Provincial, que se jugó el 13 de agosto en Córdoba. Fue un logro enorme, fruto del esfuerzo, la constancia y el trabajo en equipo. Acompañarlos y ver hasta dónde llegaron fue un verdadero orgullo.'
+                    ],
+                    en: [
+                        'The Robotics Cup is a national robotics and artificial intelligence competition for secondary school students. This year, more than 15,000 students from 1,386 schools across the country participated.',
+                        'Our Zener team passed the qualifying rounds and reached the Provincial Semifinal, held on August 13 in Córdoba. It was a tremendous achievement, the result of effort, perseverance, and teamwork.'
+                    ]
+                },
+                participants: [
+                    'Santino Awada (5° C)',
+                    'Catalina Di Gionantonio (5° C)',
+                    'Maximiliano Gastón Renda (5° C)',
+                    'Camila Müller Saieg (5° C)',
+                    'Pablo Ramiro Lazarte (4° C)'
+                ],
+                teacher: 'Prof. Tamara Piccinni',
+                photos: [
+                    { file: 'COPA1' },
+                    { file: 'COPA2' },
+                    { file: 'COPA3' },
+                    { file: 'COPA4' }
+                ]
             },
+
             {
                 id: 'cansat-galaxy-046',
                 borderClass: 'border-princeton/25 hover:border-princeton',
@@ -4048,7 +4121,7 @@
                         }
                     },
                     {
-                        name: 'Alan Tahiel Aguirre', course: '5B',
+                        name: 'Alan Tahiel Aguirre', course: '7B',
                         paragraphs: {
                             es: [
                                 'Me encargo principalmente de la presentación de videos, la producción de material audiovisual y el manejo de las redes sociales. Además, colaboro en todo lo que puedo, ya que me gusta aprender de todas las áreas.',
@@ -4452,7 +4525,7 @@
         }
 
         function hideAllViews() {
-            document.querySelectorAll('#empresa-view video').forEach(v => { try { v.pause(); } catch (e) {} });
+            document.querySelectorAll('#empresa-view video').forEach(v => { try { v.pause(); } catch (e) { } });
             const viewIds = [
                 'main-portal-view',
                 'universidades-view',
@@ -4539,7 +4612,58 @@
             const t = i18n[currentLang];
 
             let bodyHtml = '';
-            if (item.members) {
+
+            if (item.participants) {
+                const paragraphsHtml = item.paragraphs[currentLang].map(p => `
+        <p class="text-sm sm:text-base text-[#4A3F3F] leading-relaxed mb-3.5">${p}</p>
+    `).join('');
+
+                const participantsHtml = item.participants.map(person => `
+        <li class="text-sm sm:text-base text-[#4A3F3F]">${person}</li>
+    `).join('');
+
+                const photosHtml = item.photos ? `
+        <div class="mt-10">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-[#2D2424] mb-5">
+                ${t.notPhotosTitle}
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                ${item.photos.map(ph => `
+                    <figure data-foto-noticia class="bg-cream rounded-[1.5rem] p-3 border border-tomato/12 shadow-2xs m-0">
+                        <div class="rounded-xl overflow-hidden bg-white flex items-center justify-center">
+                            ${fotoNoticiaHtml(ph.file, item.title[currentLang])}
+                        </div>
+                    </figure>
+                `).join('')}
+            </div>
+        </div>
+    ` : '';
+
+                bodyHtml = `
+        <div>
+            ${paragraphsHtml}
+
+            <div class="mt-7">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#2D2424] mb-3">
+                    Integrantes
+                </h3>
+                <ul class="list-disc pl-6 space-y-2">
+                    ${participantsHtml}
+                </ul>
+            </div>
+
+            <div class="mt-7 p-5 rounded-2xl bg-cream border border-tomato/12">
+                <p class="font-bold text-[#2D2424]">
+                    Docente a cargo: ${item.teacher}
+                </p>
+            </div>
+
+            ${photosHtml}
+        </div>
+    `;
+            }
+
+            else if (item.members) {
                 const membersHtml = item.members.map(m => `
                     <div class="bg-cream/90 rounded-[1.5rem] p-5 sm:p-6 border border-tomato/12">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -4578,12 +4702,9 @@
                 `).join('');
 
                 bodyHtml = `
-                    <div>
-                        ${paragraphsHtml}
-                        <div class="mt-6 p-4 rounded-2xl bg-cream border border-tomato/12 text-xs sm:text-sm font-medium text-[#6E5D5D]">
-                            ${t.notComingSoonNote}
-                        </div>
-                    </div>
+                <div>
+                     ${paragraphsHtml}
+                </div>
                 `;
             }
 
@@ -4695,18 +4816,18 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
-        
-function renderViandasGrid() {
-    const t = i18n[currentLang];
-    const grid = document.getElementById('viandas-cards-grid');
-    if (!grid) return;
-    console.table(viandasData.map(place => ({
-    nombre: place.name,
-    logo: place.logoHtml,
-    id: place.id
-})));
 
-    grid.innerHTML = viandasData.map(place => `
+        function renderViandasGrid() {
+            const t = i18n[currentLang];
+            const grid = document.getElementById('viandas-cards-grid');
+            if (!grid) return;
+            console.table(viandasData.map(place => ({
+                nombre: place.name,
+                logo: place.logoHtml,
+                id: place.id
+            })));
+
+            grid.innerHTML = viandasData.map(place => `
         <button type="button"
             onclick="openViandaDetail('${place.id}')"
             class="group bg-white rounded-[1.75rem] p-5 border border-tomato/12 hover:border-tomato card-hover flex flex-col items-center text-center shadow-2xs cursor-pointer">
@@ -4724,7 +4845,7 @@ function renderViandasGrid() {
             </span>
         </button>
     `).join('');
-}
+        }
 
 
 
@@ -5710,12 +5831,12 @@ function renderViandasGrid() {
                         <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden shrink-0 ${p.photo ? '' : `${avatarBg} flex 
                         items-center justify-center`}">
                             ${p.photo
-                            ? `<img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover">`
-                            : `<svg viewBox="0 0 80 80" class="w-14 h-14" xmlns="http://www.w3.org/2000/svg">
+                        ? `<img src="${p.photo}" alt="${p.name}" class="w-full h-full object-cover">`
+                        : `<svg viewBox="0 0 80 80" class="w-14 h-14" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="40" cy="28" r="14" fill="currentColor" fill-opacity="0.85"/>
                                 <path d="M16 70C16 54 26 46 40 46C54 46 64 54 64 70H16Z" fill="currentColor" fill-opacity="0.85"/>
                             </svg>`
-                            }
+                    }
                         </div>
                         <div class="min-w-0 flex-1">
                             <span class="block text-[11px] font-bold text-tomato">${roleLabel}</span>
@@ -6397,8 +6518,8 @@ function renderViandasGrid() {
             applyLanguage();
 
             if (typeof traducirCuestionarioUI === 'function') {
-    traducirCuestionarioUI();
-}
+                traducirCuestionarioUI();
+            }
         }
 
         function applyLanguage() {
@@ -6545,7 +6666,7 @@ function renderViandasGrid() {
             }
 
             // Footer
-            
+
 
             // Si estamos dentro de otra subpágina, actualizarla al instante
             if (currentViewState.type === 'specialty' && currentViewState.key !== 'informatica' && currentViewState.key !== 'quimica' && currentViewState.key !== 'construcciones') {
@@ -6619,127 +6740,136 @@ function renderViandasGrid() {
         }
 
         @keyframes mascotGentleIdle {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
         }
     </style>
 
     <!-- Mascota Fija en la esquina inferior derecha -->
-    <div id="advent-mascot-container" role="button" tabindex="0" aria-label="Hacer cuestionario ADVENT" title="¡Hacer cuestionario!">
+    <div id="advent-mascot-container" role="button" tabindex="0" aria-label="Hacer cuestionario ADVENT"
+        title="¡Hacer cuestionario!">
         <div id="mascot-bubble">¡Hacer cuestionario! ✨</div>
         <div id="advent-mascot">
-            <img src="nena.png" alt="Mascota ADVENT" class="w-full h-auto object-contain pointer-events-none" onerror="this.outerHTML='<div style=&quot;width:84px;height:84px;border-radius:9999px;background:#C42B34;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800&quot;>?</div>'">
+            <img src="nena.png" alt="Mascota ADVENT" class="w-full h-auto object-contain pointer-events-none"
+                onerror="this.outerHTML='<div style=&quot;width:84px;height:84px;border-radius:9999px;background:#C42B34;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800&quot;>?</div>'">
         </div>
     </div>
 
     <!-- ================= SCRIPT DE LAS 106 PREGUNTAS Y CÁLCULO OFICIAL POR ÁREAS ================= -->
     <script>
         const preguntasVocacionales = [
-        { es: "Trabajar resolviendo cálculos físicos y matemáticos", en: "Working on solving physical and mathematical calculations" },
-        { es: "Investigar el nivel de los precios", en: "Investigate price levels" },
-        { es: "Aprender estilos de pintura artística", en: "Learn artistic painting styles" },
-        { es: "Hacer esculturas", en: "Sculpture" },
-        { es: "Trabajar en estudios jurídicos", en: "Working in law firms" },
-        { es: "Estudiar derecho constitucional", en: "Study constitutional law" },
-        { es: "Aprender a interpretar radiografías", en: "Learning to interpret X-rays" },
-        { es: "Asesorar a estudiantes sobre orientación vocacional", en: "Advise students on career guidance" },
-        { es: "Reparar la dentadura de una persona", en: "Repairing a person's dentures" },
-        { es: "Trabajar con equipos electrónicos", en: "Working with electronic equipment" },
-        { es: "Estudiar los ecosistemas de una región", en: "To study the ecosystems of a region" },
-        { es: "Organizar la producción de una industria química", en: "Organizing production in a chemical industry" },
-        { es: "Aprender a diseñar y decorar ambientes", en: "Learning to design and decorate spaces" },
-        { es: "Realizar cálculos físicos matemáticos de estructuras", en: "Perform mathematical and physical calculations for structures" },
-        { es: "Resolver ejercicios matemáticos", en: "Solve mathematical exercises" },
-        { es: "Planificar actividades administrativas de una empresa", en: "Plan administrative activities for a company" },
-        { es: "Realizar una crítica a una obra literaria y cinematográfica", en: "To write a critique of a literary or cinematic work" },
-        { es: "Conocer técnicas y materiales de dibujo artístico", en: "To learn about artistic drawing techniques and materials" },
-        { es: "Enseñar contenidos matemáticos", en: "Teaching mathematical content" },
-        { es: "Exponer casos jurídicos en audiencias o juicios", en: "Present legal cases in hearings or trials" },
-        { es: "Aprender sobre causas y tratamientos de enfermedades", en: "Learning about the causes and treatments of diseases" },
-        { es: "Trabajar en centros médicos", en: "Working in medical centers" },
-        { es: "Armar y reparar computadoras", en: "Assembling and repairing computers" },
-        { es: "Diseñar páginas web", en: "Designing web pages" },
-        { es: "Planificar la construcción de obras fluviales y marítimas", en: "Planning the construction of river and maritime structures" },
-        { es: "Supervisar obras en construcción", en: "Supervise construction work" },
-        { es: "Aprender a realizar pronósticos metereológicos", en: "Learning how to make weather forecasts" },
-        { es: "Realizar análisis químicos", en: "Perform chemical analyses" },
-        { es: "Investigar centros y movimientos sísmicos", en: "Investigate seismic centers and movements" },
-        { es: "Aprender anatomía", en: "Learning anatomy" },
-        { es: "Evaluar daños de viviendas y edificios", en: "Assess damage to homes and buildings" },
-        { es: "Construir puentes", en: "Building bridges" },
-        { es: "Investigar sobre diferentes enfermedades mentales", en: "Research different mental illnesses" },
-        { es: "Ayudar a fortalecer músculos en una persona", en: "Helping to strengthen muscles in a person" },
-        { es: "Llevar aadelante pago de impuestos de otras personas", en: "Handling tax payments for other people" },
-        { es: "Asesorar financieramente a empresas", en: "Provide financial advice to companies" },
-        { es: "Crear música con software", en: "Creating music with software" },
-        { es: "Analizar las condiciones y habitat de vida de una familia", en: "Analyze the living conditions and habitat of a family" },
-        { es: "Tomar declaración a personas acusadas de un delito", en: "Taking statements from individuals accused of a crime" },
-        { es: "Diseñar juegos electrónicos", en: "Designing electronic games" },
-        { es: "Realizar edición de música y videos", en: "Edit music and videos" },
-        { es: "Aprender el proceso de formación de sustancias", en: "Learn the process of substance formation" },
-        { es: "Realizar análisis químicos de productos industriales", en: "Perform chemical analyses of industrial products" },
-        { es: "Evaluar el estado de conexiones eléctricas", en: "Assess the condition of electrical connections" },
-        { es: "Asesorar a empresas constructoras", en: "Provide advice to construction companies" },
-        { es: "Investigar a donde se almacena información tecnológica", en: "Investigate where technological information is stored" },
-        { es: "Reconocer los diferentes programas informáticos", en: "Recognize different software programs" },
-        { es: "Elaborar dietas para pacientes", en: "Develop diets for patients" },
-        { es: "Trabajar en un banco", en: "Working at a bank" },
-        { es: "Analizar temas de comercio internacional", en: "Analyze international trade topics" },
-        { es: "Enseñar a niños", en: "Teaching children" },
-        { es: "Analizar problemáticas sociales", en: "Analyze social issues" },
-        { es: "Musicalizar obras teatrales", en: "Composing music for theatrical works" },
-        { es: "Realizar artesanías", en: "Make handicrafts" },
-        { es: "Ayudar a personas enfermas", en: "Helping sick people" },
-        { es: "Ayudar a personas con problemas emocionales", en: "Helping people with emotional problems" },
-        { es: "Investigar sobre nuevas aplicaciones tecnológicas", en: "Research new technological applications" },
-        { es: "Producir programas televisivos", en: "Produce television programs" },
-        { es: "Realizar experimentos para desarrollar productos curativos", en: "Conduct experiments to develop curative products" },
-        { es: "Analizar fórmulas científicas", en: "Analyze scientific formulas" },
-        { es: "Investigar índice de precios", en: "Research price index" },
-        { es: "Organizar una empresa", en: "Organizing a company" },
-        { es: "Supervisar las condiciones laborales de una empresa", en: "Monitor the working conditions at a company" },
-        { es: "Investigar acontecimientos históricos", en: "Research historical events" },
-        { es: "Leer partituras", en: "Reading sheet music" },
-        { es: "Organizar conciertos musicales", en: "Organize musical concerts" },
-        { es: "Trabajar en laboratorios", en: "Working in laboratories" },
-        { es: "Investigar el movimiento de los átomos", en: "Investigate the movement of atoms" },
-        { es: "Diseñar y controlar planos de una casa", en: "Design and review house plans" },
-        { es: "Trabajar con elementos de geometría", en: "Working with geometric elements" },
-        { es: "Cuidar a personas con capacidades especiales", en: "Caring for people with special needs" },
-        { es: "Ayudar a niños con problemas de aprendizaje", en: "Helping children with learning difficulties" },
-        { es: "Aprender a realizar guiones con audiovisuales", en: "Learning to write scripts for audiovisual media" },
-        { es: "Diseñar ropa", en: "Designing clothes" },
-        { es: "Diseñar un sistema operativo informático", en: "Design a computer operating system" },
-        { es: "Realizar diagnóstico de autos por computadoras", en: "Perform computer-based car diagnostics" },
-        { es: "Diseñar amueblamientos para una casa", en: "Designing furnishings for a home" },
-        { es: "Investigar sobre materiales ecológicos para la construcción de viviendas", en: "Researching eco-friendly materials for housing construction" },
-        { es: "Llevar adelante el pago de sueldo de trabajadores", en: "Carry out the payment of employee salaries" },
-        { es: "Realizar el seguimiento contable de una empresa o comercio", en: "Manage the accounting tracking for a company or business" },
-        { es: "Realizar una pintura mural", en: "Create a mural painting" },
-        { es: "Tocar en una banda musical", en: "To play in a musical band" },
-        { es: "Realizar notas periodísticas para una radio", en: "Produce news segments for a radio station" },
-        { es: "Organizar las relaciones públicas de una empresa", en: "Organizing a company's public relations" },
-        { es: "Conocer sobre redes informáticas", en: "Learning about computer networks" },
-        { es: "Analizar logaritmos", en: "Analyze logarithms" },
-        { es: "Conocer los componentes químicos de un alimento", en: "Knowing the chemical components of a food item" },
-        { es: "Experimentar con reactivos químicos", en: "Experimenting with chemical reagents" },
-        { es: "Diseñar un avión", en: "To design an airplane" },
-        { es: "Diseñar obras de ingeniería", en: "Design engineering projects" },
-        { es: "Programar computadoras", en: "Programming computers" },
-        { es: "Diseñar el prototipo de una máquina", en: "Design a prototype of a machine" },
-        { es: "Curar animales", en: "Treating animals" },
-        { es: "Socorrer emergencias médicas", en: "Provide assistance in medical emergencies" },
-        { es: "Conocer y viajar por distintos lugares del mundo", en: "To discover and travel to different places around the world" },
-        { es: "Enseñar deportes", en: "Teaching sports" },
-        { es: "Conocer diferentes drogas y sus efectos", en: "Learning about different drugs and their effects" },
-        { es: "Experimentar para descubrir nuevas variedades de vegetales", en: "Experimenting to discover new vegetable varieties" },
-        { es: "Conocer y realizar cáculos estructurales de una vivienda", en: "Understanding and performing structural calculations for a dwelling" },
-        { es: "Realizar el diseño de donde ubicar viviendas en una ciudad", en: "Design the placement of housing within a city" },
-        { es: "Asesorar a personas sobre inversiones financieras", en: "Advise individuals on financial investments" },
-        { es: "Aprender álgebra", en: "Learning algebra" },
-        { es: "Investigar sobre las propiedades de diferentes metales", en: "Research the properties of different metals" },
-        { es: "Asesorar sobre el cuidado de los vegetales", en: "Provide advice on the care of plants" },
-    ];
+            { es: "Trabajar resolviendo cálculos físicos y matemáticos", en: "Working on solving physical and mathematical calculations" },
+            { es: "Investigar el nivel de los precios", en: "Investigate price levels" },
+            { es: "Aprender estilos de pintura artística", en: "Learn artistic painting styles" },
+            { es: "Hacer esculturas", en: "Sculpture" },
+            { es: "Trabajar en estudios jurídicos", en: "Working in law firms" },
+            { es: "Estudiar derecho constitucional", en: "Study constitutional law" },
+            { es: "Aprender a interpretar radiografías", en: "Learning to interpret X-rays" },
+            { es: "Asesorar a estudiantes sobre orientación vocacional", en: "Advise students on career guidance" },
+            { es: "Reparar la dentadura de una persona", en: "Repairing a person's dentures" },
+            { es: "Trabajar con equipos electrónicos", en: "Working with electronic equipment" },
+            { es: "Estudiar los ecosistemas de una región", en: "To study the ecosystems of a region" },
+            { es: "Organizar la producción de una industria química", en: "Organizing production in a chemical industry" },
+            { es: "Aprender a diseñar y decorar ambientes", en: "Learning to design and decorate spaces" },
+            { es: "Realizar cálculos físicos matemáticos de estructuras", en: "Perform mathematical and physical calculations for structures" },
+            { es: "Resolver ejercicios matemáticos", en: "Solve mathematical exercises" },
+            { es: "Planificar actividades administrativas de una empresa", en: "Plan administrative activities for a company" },
+            { es: "Realizar una crítica a una obra literaria y cinematográfica", en: "To write a critique of a literary or cinematic work" },
+            { es: "Conocer técnicas y materiales de dibujo artístico", en: "To learn about artistic drawing techniques and materials" },
+            { es: "Enseñar contenidos matemáticos", en: "Teaching mathematical content" },
+            { es: "Exponer casos jurídicos en audiencias o juicios", en: "Present legal cases in hearings or trials" },
+            { es: "Aprender sobre causas y tratamientos de enfermedades", en: "Learning about the causes and treatments of diseases" },
+            { es: "Trabajar en centros médicos", en: "Working in medical centers" },
+            { es: "Armar y reparar computadoras", en: "Assembling and repairing computers" },
+            { es: "Diseñar páginas web", en: "Designing web pages" },
+            { es: "Planificar la construcción de obras fluviales y marítimas", en: "Planning the construction of river and maritime structures" },
+            { es: "Supervisar obras en construcción", en: "Supervise construction work" },
+            { es: "Aprender a realizar pronósticos metereológicos", en: "Learning how to make weather forecasts" },
+            { es: "Realizar análisis químicos", en: "Perform chemical analyses" },
+            { es: "Investigar centros y movimientos sísmicos", en: "Investigate seismic centers and movements" },
+            { es: "Aprender anatomía", en: "Learning anatomy" },
+            { es: "Evaluar daños de viviendas y edificios", en: "Assess damage to homes and buildings" },
+            { es: "Construir puentes", en: "Building bridges" },
+            { es: "Investigar sobre diferentes enfermedades mentales", en: "Research different mental illnesses" },
+            { es: "Ayudar a fortalecer músculos en una persona", en: "Helping to strengthen muscles in a person" },
+            { es: "Llevar aadelante pago de impuestos de otras personas", en: "Handling tax payments for other people" },
+            { es: "Asesorar financieramente a empresas", en: "Provide financial advice to companies" },
+            { es: "Crear música con software", en: "Creating music with software" },
+            { es: "Analizar las condiciones y habitat de vida de una familia", en: "Analyze the living conditions and habitat of a family" },
+            { es: "Tomar declaración a personas acusadas de un delito", en: "Taking statements from individuals accused of a crime" },
+            { es: "Diseñar juegos electrónicos", en: "Designing electronic games" },
+            { es: "Realizar edición de música y videos", en: "Edit music and videos" },
+            { es: "Aprender el proceso de formación de sustancias", en: "Learn the process of substance formation" },
+            { es: "Realizar análisis químicos de productos industriales", en: "Perform chemical analyses of industrial products" },
+            { es: "Evaluar el estado de conexiones eléctricas", en: "Assess the condition of electrical connections" },
+            { es: "Asesorar a empresas constructoras", en: "Provide advice to construction companies" },
+            { es: "Investigar a donde se almacena información tecnológica", en: "Investigate where technological information is stored" },
+            { es: "Reconocer los diferentes programas informáticos", en: "Recognize different software programs" },
+            { es: "Elaborar dietas para pacientes", en: "Develop diets for patients" },
+            { es: "Trabajar en un banco", en: "Working at a bank" },
+            { es: "Analizar temas de comercio internacional", en: "Analyze international trade topics" },
+            { es: "Enseñar a niños", en: "Teaching children" },
+            { es: "Analizar problemáticas sociales", en: "Analyze social issues" },
+            { es: "Musicalizar obras teatrales", en: "Composing music for theatrical works" },
+            { es: "Realizar artesanías", en: "Make handicrafts" },
+            { es: "Ayudar a personas enfermas", en: "Helping sick people" },
+            { es: "Ayudar a personas con problemas emocionales", en: "Helping people with emotional problems" },
+            { es: "Investigar sobre nuevas aplicaciones tecnológicas", en: "Research new technological applications" },
+            { es: "Producir programas televisivos", en: "Produce television programs" },
+            { es: "Realizar experimentos para desarrollar productos curativos", en: "Conduct experiments to develop curative products" },
+            { es: "Analizar fórmulas científicas", en: "Analyze scientific formulas" },
+            { es: "Investigar índice de precios", en: "Research price index" },
+            { es: "Organizar una empresa", en: "Organizing a company" },
+            { es: "Supervisar las condiciones laborales de una empresa", en: "Monitor the working conditions at a company" },
+            { es: "Investigar acontecimientos históricos", en: "Research historical events" },
+            { es: "Leer partituras", en: "Reading sheet music" },
+            { es: "Organizar conciertos musicales", en: "Organize musical concerts" },
+            { es: "Trabajar en laboratorios", en: "Working in laboratories" },
+            { es: "Investigar el movimiento de los átomos", en: "Investigate the movement of atoms" },
+            { es: "Diseñar y controlar planos de una casa", en: "Design and review house plans" },
+            { es: "Trabajar con elementos de geometría", en: "Working with geometric elements" },
+            { es: "Cuidar a personas con capacidades especiales", en: "Caring for people with special needs" },
+            { es: "Ayudar a niños con problemas de aprendizaje", en: "Helping children with learning difficulties" },
+            { es: "Aprender a realizar guiones con audiovisuales", en: "Learning to write scripts for audiovisual media" },
+            { es: "Diseñar ropa", en: "Designing clothes" },
+            { es: "Diseñar un sistema operativo informático", en: "Design a computer operating system" },
+            { es: "Realizar diagnóstico de autos por computadoras", en: "Perform computer-based car diagnostics" },
+            { es: "Diseñar amueblamientos para una casa", en: "Designing furnishings for a home" },
+            { es: "Investigar sobre materiales ecológicos para la construcción de viviendas", en: "Researching eco-friendly materials for housing construction" },
+            { es: "Llevar adelante el pago de sueldo de trabajadores", en: "Carry out the payment of employee salaries" },
+            { es: "Realizar el seguimiento contable de una empresa o comercio", en: "Manage the accounting tracking for a company or business" },
+            { es: "Realizar una pintura mural", en: "Create a mural painting" },
+            { es: "Tocar en una banda musical", en: "To play in a musical band" },
+            { es: "Realizar notas periodísticas para una radio", en: "Produce news segments for a radio station" },
+            { es: "Organizar las relaciones públicas de una empresa", en: "Organizing a company's public relations" },
+            { es: "Conocer sobre redes informáticas", en: "Learning about computer networks" },
+            { es: "Analizar logaritmos", en: "Analyze logarithms" },
+            { es: "Conocer los componentes químicos de un alimento", en: "Knowing the chemical components of a food item" },
+            { es: "Experimentar con reactivos químicos", en: "Experimenting with chemical reagents" },
+            { es: "Diseñar un avión", en: "To design an airplane" },
+            { es: "Diseñar obras de ingeniería", en: "Design engineering projects" },
+            { es: "Programar computadoras", en: "Programming computers" },
+            { es: "Diseñar el prototipo de una máquina", en: "Design a prototype of a machine" },
+            { es: "Curar animales", en: "Treating animals" },
+            { es: "Socorrer emergencias médicas", en: "Provide assistance in medical emergencies" },
+            { es: "Conocer y viajar por distintos lugares del mundo", en: "To discover and travel to different places around the world" },
+            { es: "Enseñar deportes", en: "Teaching sports" },
+            { es: "Conocer diferentes drogas y sus efectos", en: "Learning about different drugs and their effects" },
+            { es: "Experimentar para descubrir nuevas variedades de vegetales", en: "Experimenting to discover new vegetable varieties" },
+            { es: "Conocer y realizar cáculos estructurales de una vivienda", en: "Understanding and performing structural calculations for a dwelling" },
+            { es: "Realizar el diseño de donde ubicar viviendas en una ciudad", en: "Design the placement of housing within a city" },
+            { es: "Asesorar a personas sobre inversiones financieras", en: "Advise individuals on financial investments" },
+            { es: "Aprender álgebra", en: "Learning algebra" },
+            { es: "Investigar sobre las propiedades de diferentes metales", en: "Research the properties of different metals" },
+            { es: "Asesorar sobre el cuidado de los vegetales", en: "Provide advice on the care of plants" },
+        ];
 
         const questText = {
             es: {
