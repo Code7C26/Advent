@@ -6802,6 +6802,7 @@
             { es: "Ayudar a fortalecer músculos en una persona", en: "Helping to strengthen muscles in a person" },
             { es: "Llevar aadelante pago de impuestos de otras personas", en: "Handling tax payments for other people" },
             { es: "Asesorar financieramente a empresas", en: "Provide financial advice to companies" },
+            { es: "Aprender a tomar fotografías", en: "Learning to take photographs" },
             { es: "Crear música con software", en: "Creating music with software" },
             { es: "Analizar las condiciones y habitat de vida de una familia", en: "Analyze the living conditions and habitat of a family" },
             { es: "Tomar declaración a personas acusadas de un delito", en: "Taking statements from individuals accused of a crime" },
@@ -7096,7 +7097,7 @@
             }
 
             const respuestas = {};
-            for (let i = 1; i <= 106; i++) {
+            for (let i = 1; i <= preguntasVocacionales.length; i++) {
                 const seleccion = document.querySelector(`input[name="p_${i}"]:checked`);
                 if (!seleccion) {
                     alert(qt.alertMissingQuestion(i));
